@@ -1,0 +1,103 @@
+﻿@page "/signup" 
+@using MDM.Models
+@inject MDM.Services.AuthService AuthService 
+@inject NavigationManager Navigation
+
+<div class="auth-container"> 
+    <!-- Left side: Sign Up Form -->
+    <div class="auth-form-section">  
+        <h2>Sign Up</h2>
+        <p>For accessing mobile device controls</p>
+
+        @* Name field *@
+        <div class="form-group">
+            <InputField Label="Name" Value="@Model.Name" ValueChanged="val => Model.Name = val" />
+        </div>
+
+        @* Company field *@
+        <div class="form-group">
+            <InputField Label="Company" Value="@Model.Company" ValueChanged="val => Model.Company = val" />
+        </div>
+
+        @* Phone Number field *@
+        <div class="form-group">
+            <InputField Label="Phone Number" Value="@Model.PhoneNumber" ValueChanged="val => Model.PhoneNumber = val" />
+        </div>
+
+        @* Email field *@
+        <div class="form-group">
+            <InputField Label="Email" Value="@Model.Email" ValueChanged="val => Model.Email = val" />
+        </div>
+
+        @* Password field *@
+        <div class="form-group">
+            <InputField Label="Password" Type="password" Value="@Model.Password" ValueChanged="val => Model.Password = val" />
+        </div>
+
+        <!-- Signup button with loading state -->
+        <GradientButton Text="@(IsLoading ? "Signing up..." : "Signup")"
+                        OnClick="OnRegister" />
+
+        <!-- Show message after signup attempt -->
+        @if (!string.IsNullOrEmpty(Message))
+        {
+            <p style="color:@(IsSuccess ? "green" : "red")">@Message</p>
+        }
+    </div>
+
+    <!-- Right side: Illustration + Info -->
+    <div class="auth-info-section">
+        <img src="images/signup-illustration.png" alt="Sign Up Illustration" />
+        <h4>Passwordless sign-in</h4>
+        <p>
+            Enhance your MDM experience with fast and secure authentication.
+            Download and install OneAuth for seamless device access and stronger protection.
+        </p>
+        <button class="learn-btn">Learn more</button>
+    </div>
+</div>
+
+@code {
+    private RegisterModel Model { get; set; } = new(); // Holds signup form data
+    private string Message = ""; // Message to show after action
+    private bool IsSuccess = false; // Success flag for message styling
+    private bool IsLoading = false; // Loading state for button text
+
+    // Called when user clicks on Signup button
+    private async Task OnRegister()
+    {
+        // Validate that all fields are filled
+        if (string.IsNullOrWhiteSpace(Model.Name) ||
+            string.IsNullOrWhiteSpace(Model.Company) ||
+            string.IsNullOrWhiteSpace(Model.PhoneNumber) ||
+            string.IsNullOrWhiteSpace(Model.Email) ||
+            string.IsNullOrWhiteSpace(Model.Password))
+        {
+            IsSuccess = false;
+            Message = "All fields are required."; // Show validation error
+            return;
+        }
+
+        try
+        {
+            IsLoading = true; // Show "Signing up..." on button
+            Message = "";
+
+            // Call AuthService to register new user
+            var (success, msg) = await AuthService.RegisterAsync(Model);
+
+            IsSuccess = success; // Update success state
+            Message = msg; // Show API response message
+
+            // Redirect to Signin page if successful
+            if (success)
+            {
+                Navigation.NavigateTo("/signin", true);
+            }
+        }
+        finally
+        {
+            IsLoading = false; // Reset button loading state
+        }
+    }
+}

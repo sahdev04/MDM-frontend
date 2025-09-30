@@ -1,0 +1,121 @@
+﻿@page "/devicesinfo" 
+@layout MDM.Layouts.DashboardLayout  
+
+<div class="devices-info-container"> 
+
+    <!-- Top Header Section -->
+    <div class="devices-top-header">
+        <h2>Devices Information</h2> 
+        <span>Multi App Kiosk Mode</span> 
+    </div>
+
+    <!-- Device Header Section -->
+    <div class="devices-header">
+        <!-- Call Item -->
+        <div class="header-item">
+            <img src="images/phone.png" alt="Call" class="header-icon" />
+            <span>Call</span>
+        </div>
+        <div class="divider"></div> <!-- Divider line -->
+
+        <!-- Location Item -->
+        <div class="header-item">
+            <img src="images/location.png" alt="location" class="header-icon" />
+            <span>Location</span>
+        </div>
+        <div class="divider"></div>
+
+        <!-- Secure Code Item -->
+        <div class="header-item">
+            <img src="images/Secure.png" alt="Secure" class="header-icon" />
+            <span>Secure Code</span>
+        </div>
+        <div class="divider"></div>
+
+        <!-- Device Name -->
+        <div class="header-item">
+            <span class="device-title">SM-A066B</span>
+            <span class="device-sub">Device Name</span>
+        </div>
+        <div class="divider"></div>
+
+        <!-- Phone Number -->
+        <div class="header-item">
+            <span class="device-title">1234567894</span>
+            <span class="device-sub">Phone Number</span>
+        </div>
+    </div>
+
+
+    <!-- Content Section -->
+    <div class="devices-content">
+
+        <!-- LEFT USER INFO CARD -->
+        <div class="device-user-card">
+            <img src="images/sahdev1.jpg" alt="User" class="user-photo" /> <!-- User photo -->
+
+            <!-- User Information Rows -->
+            <div class="user-info-row">
+                <span>Registration Number</span>
+                <span>15024566</span>
+            </div>
+            <div class="user-info-row">
+                <span>Device Name</span>
+                <span>SM-A066B</span>
+            </div>
+            <div class="user-info-row">
+                <span>Phone Number</span>
+                <span>353285267677</span>
+            </div>
+            <div class="user-info-row">
+                <span>Alternate Phone Number</span>
+                <span>353285267678</span>
+            </div>
+            <div class="user-info-row">
+                <span>User Email</span>
+                <span>demo@gmail.com</span>
+            </div>
+            <div class="user-info-row">
+                <span>User Name</span>
+                <span>Arpti Soni</span>
+            </div>
+            <div class="user-info-row">
+                <span>First IMEI Number</span>
+                <span>145454654655545</span>
+            </div>
+            <div class="user-info-row">
+                <span>Serial Number</span>
+                <span>R9ZY305T12R</span>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE FEATURES SECTION -->
+        <div class="device-features">
+            <h3>Features</h3> <!-- Features Title -->
+
+            <!-- Grid of Feature Buttons -->
+            <div class="features-grid">
+                <button class="feature-btn"><i class="fas fa-microphone"></i> Audio Message</button>
+                <button class="feature-btn"><i class="fas fa-comment"></i> Screen Message</button>
+                <button class="feature-btn active"><i class="fas fa-map-marker-alt"></i> Location</button>
+                <button class="feature-btn"><i class="fas fa-map-pin"></i> Get Location Via Message</button>
+                <button class="feature-btn"><i class="fas fa-phone"></i> Get Offline Phone Number</button>
+                <button class="feature-btn"><i class="fas fa-phone"></i> Get Online Phone Number</button>
+                <button class="feature-btn"><i class="fas fa-ban"></i> Offline App Restrict</button>
+                <button class="feature-btn"><i class="fas fa-check-circle"></i> Online App Restrict</button>
+                <button class="feature-btn"><i class="fas fa-lock"></i> App Restrict</button>
+                <button class="feature-btn"><i class="fas fa-unlock"></i> App Unrestrict</button>
+                <button class="feature-btn"><i class="fas fa-phone-slash"></i> Call Lock</button>
+                <button class="feature-btn"><i class="fas fa-phone"></i> Call Unlock</button>
+                <button class="feature-btn"><i class="fas fa-camera"></i> Camera lock</button>
+                <button class="feature-btn"><i class="fas fa-camera"></i> Camera Unlock</button>
+                <button class="feature-btn"><i class="fas fa-image"></i> Set Wallpaper</button>
+                <button class="feature-btn"><i class="fas fa-times"></i> Remove Wallpaper</button>
+                <button class="feature-btn"><i class="fas fa-play-circle"></i> Activate</button>
+                <button class="feature-btn"><i class="fas fa-pause-circle"></i> Deactivate</button>
+                <button class="feature-btn"><i class="fas fa-sync"></i> Reboot</button>
+                <button class="feature-btn"><i class="fas fa-trash"></i> Remove</button>
+            </div>
+        </div>
+    </div>
+</div>

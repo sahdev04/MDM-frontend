@@ -1,0 +1,36 @@
+﻿@inject NavigationManager Navigation
+
+<div class="navbar">
+    <!-- Left: Logo + Company -->
+    <div class="navbar-left">
+        <img src="images/logo.png" alt="BST Logo" class="navbar-logo" />
+        <div class="navbar-text">
+            <span class="hey-text"><strong>Hey,</strong></span>
+            <span class="company-name">Believe Secure Technology</span>
+        </div>
+    </div>
+
+    <!-- Center/Right: Search + Profile + Icons -->
+    <div class="navbar-right">
+        <div class="search-container">
+            <input type="text" placeholder="Search" class="search-input" />
+        </div>
+        <button class="profile-btn" @onclick="GoToDeviceInfo">
+            <img src="images/sahdev1.jpg" alt="Profile" class="profile-img">
+        </button>
+
+        @code {
+            private void GoToDeviceInfo()
+            {
+                Navigation.NavigateTo("/devicesinfo"); // Navigate to DeviceInfo page
+            }
+        }
+        <button class="icon-btn">
+            <img src="images/settings.png" alt="Settings" class="icon-img">
+        </button>
+
+        <button class="icon-btn">
+            <img src="images/notification.png" alt="Notifications" class="icon-img">
+        </button>
+    </div>
+</div>

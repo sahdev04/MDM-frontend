@@ -1,0 +1,120 @@
+﻿@page "/running-device-enrollment"
+@layout MDM.Layouts.DashboardLayout
+
+<div class="enroll-container">
+<!-- Top Enrollment Card -->
+<div class="enroll-card">
+    <!-- Header strip -->
+    <div class="card-header">
+        Running Device Enrollment
+    </div>
+
+    <!-- Body -->
+    <div class="card-body">
+        <div class="enroll-row">
+            <!-- Left side -->
+            <div class="enroll-left">
+                <h6 class="section-title">Enrollment Steps</h6>
+
+                <!-- Step 1 -->
+                <div class="step-line">
+                    <div class="step-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="step-content">
+                        <p>1. Scan the QR code or use the Enrollment Link to download the ME MDM app.</p>
+                        <div class="wifi-box">
+                            <i class="fas fa-wifi"></i>
+                            Optionally <a href="#">Configure Wi-Fi </a> to skip this step while setting up the device
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-line">
+                    <div class="step-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="step-content">
+                        <p>2. Open the installed app to scan the QR code again.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side QR -->
+            <div class="enroll-right">
+                <img src="images/image.png" alt="QR Code" class="qr-img" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Steps -->
+<h4 class="section-heading">Running Device Enrollment</h4>
+
+<!-- Steps -->
+<div class="enrollment-section">
+    @foreach (var enrollSection in EnrollmentSections ?? new List<EnrollmentSection>())
+    {
+        <div class="enrollment-grid">
+            <div class="steps">
+                @foreach (var step in enrollSection.Steps ?? new List<Step>())
+                {
+                    <div class="step-card">
+                        <div class="step-number">@step.Number</div>
+                        <div class="step-content">
+                            <h4>@step.Title</h4>
+                            <p>@step.Description</p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="illustration">
+                <img src="@enrollSection.ImageUrl" alt="Illustration" />
+            </div>
+        </div>
+    }
+</div>
+</div>
+
+@code {
+    public class Step
+    {
+        public int Number { get; set; }
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+    }
+
+    public class EnrollmentSection
+    {
+        public string Title { get; set; } = "";
+        public string ImageUrl { get; set; } = "";
+        public List<Step> Steps { get; set; } = new();
+    }
+
+    public List<EnrollmentSection> EnrollmentSections { get; set; } = new()
+    {
+        new EnrollmentSection
+        {
+            ImageUrl = "images/illustration2.png",
+            Steps = new List<Step>
+            {
+                new Step { Number = 1, Title = "Sign in with Admin Account", Description = "Open the device and sign in using your organization-provided admin credentials." },
+                new Step { Number = 2, Title = "Connect to Wi-Fi", Description = "Ensure the device is connected to a secure Wi-Fi network to continue enrollment." },
+                new Step { Number = 3, Title = "Download Profile", Description = "The system will automatically download and install the management profile." },
+                new Step { Number = 4, Title = "Complete Setup", Description = "Restart the device once installation is complete to finish enrollment." }
+            }
+        }
+    };
+
+    protected override void OnInitialized()
+    {
+        // Ensure EnrollmentSections is never null
+        EnrollmentSections ??= new List<EnrollmentSection>();
+        foreach (var section in EnrollmentSections)
+        {
+            section.Steps ??= new List<Step>();
+        }
+    }
+}

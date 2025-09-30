@@ -1,0 +1,94 @@
+﻿@page "/signin-otp"
+@layout Layouts.BlankLayout
+@using MDM.Models
+@inject NavigationManager Navigation
+@inject MDM.Services.AuthService AuthService
+
+<div class="auth-container">
+    <!-- Left side: OTP Sign In Form -->
+    <div class="auth-form-section">
+        <h2>Sign in with OTP</h2>
+        <p>Use your email to receive a one-time password</p>
+
+        <!-- Email field -->
+        <div class="form-group">
+            <InputField Label="Email" @bind-Value="Model.Email" />
+        </div>
+
+        <!-- OTP field (visible only after clicking Send OTP) -->
+        @if (IsOtpSent)
+        {
+            <div class="form-group">
+                <InputField Label="Enter OTP" @bind-Value="Model.Otp" />
+            </div>
+        }
+
+        <!-- Button -->
+        <GradientButton Text="@ButtonText" OnClick="OnButtonClick" />
+
+        <p class="signup-text">
+            Or <a href="/signin">Sign in with password</a>
+        </p>
+
+        <!-- Message -->
+        @if (!string.IsNullOrEmpty(Message))
+        {
+            <p style="color:@(IsSuccess ? "green" : "red")">@Message</p>
+        }
+    </div>
+
+    <!-- Right side illustration -->
+    <div class="auth-info-section">
+        <img src="images/signup-illustration.png" alt="OTP Sign In Illustration" />
+        <h4>Passwordless sign-in</h4>
+        <p>
+            Enhance your MDM experience with fast and secure authentication.
+            Download and install OneAuth for seamless device access and stronger protection.
+        </p>
+        <button class="learn-btn">Learn more</button>
+    </div>
+</div>
+
+@code {
+    private OtpLoginModel Model { get; set; } = new();
+
+    private string Message = "";
+    private bool IsSuccess = false;
+    private bool IsOtpSent = false;
+
+    private string ButtonText => IsOtpSent ? "Login with OTP" : "Send OTP";
+
+    private async Task OnButtonClick()
+    {
+        if (!IsOtpSent)
+        {
+            // Call send-otp API from AuthService
+            var (success, msg) = await AuthService.SendOtpAsync(Model.Email);
+
+            Message = msg;
+            IsSuccess = success;
+            if (success)
+                IsOtpSent = true;
+        }
+        else
+        {
+            // Call login-otp API from AuthService
+            var (success, msg, token, refreshToken) = await AuthService.LoginWithOtpAsync(Model.Email, Model.Otp);
+
+            Message = msg;
+            IsSuccess = success;
+
+            if (success)
+            {
+                Navigation.NavigateTo("/enrollment", true);
+            }
+        }
+    }
+
+    // Temporary model
+    public class OtpLoginModel
+    {
+        public string Email { get; set; } = string.Empty;
+        public string Otp { get; set; } = string.Empty;
+    }
+}

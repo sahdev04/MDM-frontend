@@ -1,0 +1,209 @@
+﻿/* Global fix */
+html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Hidden state */
+.hidden {
+    display: none !important;
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: flex-start; 
+    justify-content: center;
+    padding-top: 110px; 
+    z-index: 999;
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+/* Modal Box */
+.modal {
+    display: flex;
+    flex-direction: column;
+    width: 420px;
+    max-width: 95%;
+    max-height: 80vh; 
+    border-radius: 10px;
+    background: #fff;
+}
+
+.modal-body {
+    flex: 1 1 auto; /* occupy available height le */
+    overflow-y: auto; /* vertical scroll */
+    padding: 20px;
+}
+
+    .modal-body::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Edge */
+    }
+/* Header */
+.modal-header {
+    padding: 14px 18px;
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+    .modal-header h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+/* Close Button */
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #6b7280;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .btn-close:hover {
+        color: #111827;
+        transform: scale(1.1);
+    }
+
+/* Body */
+.modal-body {
+    padding: 20px 18px;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+    .form-group label {
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+        color: #374151;
+        display: block;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 14px;
+        background: #f9fafb;
+        transition: all 0.2s ease;
+        display: block; 
+    }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #159AFF;
+            background: #fff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(21,154,255,0.25);
+        }
+
+/* Footer */
+.modal-footer {
+    padding: 14px 18px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Buttons - Slim & Gradient */
+.btn-primary {
+    background: linear-gradient(90deg, #BB0118, #241C56) !important;
+    color: #fff;
+    border: none !important;
+    padding: 8px 18px;
+    border-radius: 4px !important;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+   
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(90deg, #127CDB, #0d5ea6);
+        transform: translateY(-1px);
+        
+    }
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .btn-secondary:hover {
+        background: #e5e7eb;
+    }
+
+.enroll-device-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    background-color: #E8EAED;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    min-width: 120px;
+}
+
+    .enroll-device-btn:hover {
+        background-color: #f1f1f1;
+        border-color: #999;
+    }
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(25px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

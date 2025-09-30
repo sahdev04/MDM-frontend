@@ -1,0 +1,80 @@
+﻿@page "/enrollment"
+@layout MDM.Layouts.DashboardLayout
+
+<div class="enrollment-section"> 
+    @foreach (var enrollSection in EnrollmentSections)  @* Loop through each enrollment section *@
+    {
+        <h2>@enrollSection.Title</h2> 
+        <div class="enrollment-grid"> 
+            <div class="steps">  @* Left side: step-by-step instructions *@
+                @foreach (var step in enrollSection.Steps)  @* Loop through steps *@
+                {
+                    <div class="step-card">  @* Card for each step *@
+                        <div class="step-number">@step.Number</div>  @* Step number *@
+                        <div class="step-content"> @* Step content container *@
+                            <h4>@step.Title</h4>  @* Step title *@
+                            <p>@step.Description</p>  @* Step description *@
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="illustration">  @* Right side: image illustration *@
+                <img src="@enrollSection.ImageUrl" alt="Illustration" /> @* Section illustration image *@
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    public class Step
+    {
+        public int Number { get; set; } // Step order number
+        public string Title { get; set; } = ""; // Step title
+        public string Description { get; set; } = ""; // Step description
+    }
+
+    public class EnrollmentSection
+    {
+        public string Title { get; set; } = ""; // Section heading
+        public string ImageUrl { get; set; } = ""; // Illustration image path
+        public List<Step> Steps { get; set; } = new(); // List of steps in section
+    }
+
+    // Predefined enrollment sections with steps and illustrations
+    public List<EnrollmentSection> EnrollmentSections = new()
+    {
+        new EnrollmentSection {
+            Title = "Fully Managed Device Enrollment", // Section title
+            ImageUrl = "images/illustration1.png", // Illustration for this section
+            Steps = new List<Step>
+            {
+                new Step { Number = 1, Title = "Sign in with Admin Account", Description = "Open the device and sign in using your organization-provided admin credentials." },
+                new Step { Number = 2, Title = "Connect to Wi-Fi", Description = "Ensure the device is connected to a secure Wi-Fi network to continue enrollment." },
+                new Step { Number = 3, Title = "Download Profile", Description = "The system will automatically download and install the management profile." },
+                new Step { Number = 4, Title = "Complete Setup", Description = "Restart the device once installation is complete to finish enrollment." }
+            }
+        },
+        new EnrollmentSection {
+            Title = "Device Admin Enrollment", // Section title
+            ImageUrl = "images/illustration2.png", // Illustration for this section
+            Steps = new List<Step>
+            {
+                new Step { Number = 1, Title = "Install MDM App", Description = "Download and install the MDM application from the Play Store." },
+                new Step { Number = 2, Title = "Grant Permissions", Description = "Open the app and allow all required permissions for device management." },
+                new Step { Number = 3, Title = "Verify with Code", Description = "Enter the unique enrollment code provided by your administrator." },
+                new Step { Number = 4, Title = "Finish Registration", Description = "Device will sync policies and appear active in the admin console." }
+            }
+        },
+        new EnrollmentSection {
+            Title = "Kiosk Enrollment", // Section title
+            ImageUrl = "images/illustration3.png", // Illustration for this section
+            Steps = new List<Step>
+            {
+                new Step { Number = 1, Title = "Reset Device", Description = "Factory reset the device before starting kiosk enrollment." },
+                new Step { Number = 2, Title = "Enable Kiosk Mode", Description = "During setup, select 'Enroll as Kiosk Device' from the enrollment options." },
+                new Step { Number = 3, Title = "Lock to Application", Description = "Choose the specific app that should run in kiosk mode." },
+                new Step { Number = 4, Title = "Apply Restrictions", Description = "Device is locked down with limited access and ready for kiosk usage." }
+            }
+        }
+    };
+}

@@ -1,0 +1,220 @@
+﻿html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Container */
+.enroll-container {
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #111827;
+    
+}
+
+/* Card */
+.enroll-card {
+    background: #F7FAFC;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 45px;
+    overflow: hidden;
+}
+
+/* Card Header */
+.card-header {
+    background: #F2F4F7;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Card Body */
+.card-body {
+    padding: 20px;
+}
+
+/* Layout Row */
+.enroll-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+
+/* Left Side */
+.enroll-left {
+    flex: 0 0 65%;
+}
+
+/* Right Side (QR Code) */
+.enroll-right {
+    flex: 0 0 30%;
+    text-align: center;
+}
+
+.qr-img {
+    max-width: 180px;
+    border: 1px solid #e5e7eb;
+    padding: 15px;
+    background: #F2F4F7;
+}
+
+/* Section Title */
+.section-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* Step */
+.step-card, .step-line {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.step-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #6b7280;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+}
+
+    .step-content p {
+        margin: 6px;
+        font-size: 14px;
+        color: #374151;
+    }
+
+/* Wi-Fi Box */
+.wifi-box {
+    margin-top: 8px;
+    background: #E1E3E8;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #5F6368;
+}
+
+    .wifi-box i {
+        margin-right: 6px;
+        color: #6b7280;
+    }
+
+    .wifi-box a {
+        color: #2563eb;
+        text-decoration: none;
+        margin-left: 4px;
+    }
+/* Steps Card */
+/*.steps-card {
+    display: flex;
+    align-items: flex-start;
+    background: #F2F4F7;
+    padding: 20px 20px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: all 0.2s ease-in-out;
+}
+
+    .steps-card:hover {
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }*/
+
+/* Steps Title */
+.steps-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #111;
+}
+
+/* Step Item */
+/*.step-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}*/
+
+/* Step Number Circle */
+/*.step-number {
+    width: 42px;
+    height: 42px;
+    background: #DAE5F2;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 42px;
+    font-weight: bold;
+    margin-right: 15px;
+    color: #000;
+    font-size: 14px;
+    flex-shrink: 0;
+}*/
+
+/* Step Description */
+/*.step-text {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}*/
+
+/* Illustration Right Side */
+/*.illustration {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    height: 100%;
+    display: flex;
+}
+
+    .illustration img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    }*/
+
+/* ✅ Responsive Design */
+
+/* Tablets (max 992px) */
+@media (max-width: 992px) {
+    .enrollment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .illustration {
+        margin-top: 20px;
+    }
+}
+
+/* Mobiles (max 600px) */
+@media (max-width: 600px) {
+    .step-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .step-number {
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+}

@@ -1,0 +1,114 @@
+﻿html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+    .sidebar {
+    position: fixed;
+    top: 93px; /* navbar height */
+    left: 0;
+    width: 260px;
+    height: calc(100vh - 93px); /* viewport minus navbar */
+    background: #F7FAFC;
+    border-right: 1px solid #e5e7eb;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+}
+
+    .sidebar::-webkit-scrollbar {
+        display: none; /* Chrome, Edge, Safari */
+    }
+
+    /* Make sure all direct children don't break scroll */
+    .sidebar > .menu-group {
+        display: block;
+    }
+
+/* Optional: keep smooth scroll */
+.sidebar {
+    scroll-behavior: smooth;
+}
+
+.menu-group {
+    margin-bottom: 20px;
+}
+
+.menu-header {
+    width: 100%;
+    text-align: left;
+    background: #e2e8f0;
+    border: none; 
+    padding: 12px 15px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #1e293b;
+    cursor: pointer;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .menu-header:hover {
+        background: #d1d5db;
+    }
+
+.menu-list {
+    list-style: none;
+    padding-left: 20px;
+    margin-top: 18px;
+    position: relative;
+}
+
+    .menu-list li {
+        display: flex;
+        align-items: center;
+        padding: 16px 0;
+        font-size: 13px;
+        color: #334155;
+        cursor: pointer;
+        position: relative;
+    }
+
+        .menu-list li:hover {
+            color: #1d4ed8;
+        }
+
+/* Dots with longer vertical line */
+.dot {
+    height: 12px; /* Dot height remains the same */
+    width: 12px; /* Dot width remains the same */
+    border-radius: 50%;
+    background-color: #cbd5e1;
+    display: inline-block;
+    margin-right: 10px;
+    position: relative;
+}
+
+.dot::after {
+    content: "";
+    position: absolute;
+    top: 12px; /* Starts just below the dot */
+    left: 5px; /* Center the line horizontally relative to dot */
+    width: 2px;
+    height: 40px; /* Increase this value to make the line longer */
+    background: #cbd5e1;
+}
+
+
+.menu-list li:last-child .dot::after {
+    display: none;
+}
+
+/* Active state */
+.dot.active {
+    background-color: #B00020;
+}
+
+.active-text {
+    color: #B00020 !important;
+}

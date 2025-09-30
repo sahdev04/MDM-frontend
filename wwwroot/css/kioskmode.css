@@ -1,0 +1,209 @@
+﻿html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --card-bg: #F7FAFC;
+    --page-bg: #F7FAFC;
+    --muted-border: #e8edf2;
+    --accent: #a83279;
+    --accent-2: #3a1c71;
+    --step-num-bg: #eef7ff;
+    --step-border: #e6eef9;
+}
+
+.kiosk-page {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background: var(--page-bg);
+}
+
+/* ---------- MAIN CARD ---------- */
+.kiosk-card {
+    background: var(--card-bg);
+    border: 1px solid var(--muted-border);
+    border-radius: 5px;
+    box-shadow: 0 4px 10px rgba(14, 30, 37, 0.03);
+    overflow: hidden;
+}
+
+/* Header */
+.kiosk-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--muted-border);
+    background: #F2F4F7;
+}
+
+.kiosk-title h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #0A1B39;
+    font-weight: 600;
+}
+
+/* Radios */
+.kiosk-mode-toggle {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.mode-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #3b4a55;
+    cursor: pointer;
+}
+
+    .mode-label input[type="radio"] {
+        accent-color: #B00020; /* modern browser support */
+    }
+
+/* Controls row */
+.kiosk-controls {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--muted-border);
+    display: flex;
+    align-items: center;
+}
+
+.controls-left {
+    display: flex;
+    gap: 12px;
+}
+
+.app-select {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #d9e0e6;
+    font-size: 14px;
+    min-width: 220px;
+    background: #fff;
+}
+
+.btn-submit {
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(90deg, #BB0118, #241C56);
+    box-shadow: 0 3px 8px rgba(58,28,113,0.12);
+}
+
+/* Store screenshot card */
+.store-wrapper {
+    padding: 18px 22px 22px;
+}
+
+.store-card {
+    background: var(--card-bg);
+    border: 1px solid var(--muted-border);
+    border-radius: 10px;
+    padding: 14px;
+    overflow-x: auto;
+}
+
+.googleplay-full {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+/* ---------- Enrollment section ---------- */
+.kiosk-enrollment {
+    margin-top: 20px;
+}
+
+.enroll-heading {
+    font-size: 16px;
+    color: #0A1B39;
+    margin: 0 0 12px 6px;
+    font-weight: 600;
+}
+
+.enroll-grid1 {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 20px;
+}
+
+.enroll-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.step-card1 {
+    display: flex;
+    gap: 14px;
+    background: #F2F4F7;
+    border: 1px solid var(--muted-border);
+    padding: 14px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: all 0.2s ease-in-out;
+}
+.step-card1:hover {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.step-number1 {
+    width: 42px;
+    height: 42px;
+    background: #DAE5F2;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 42px;
+    font-weight: bold;
+    margin-right: 15px;
+    color: #000;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.step-body h5 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: #24303a;
+}
+
+.step-body p {
+    margin: 0;
+    font-size: 13px;
+    color: #5b6a72;
+    line-height: 1.4;
+}
+
+/* Illustration column */
+/*.enroll-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F2F4F7;
+    border-radius: 8px;
+    border: 1px solid var(--muted-border);
+    padding: 18px;
+}*/
+
+    .enroll-illustration img {
+        width: 100%;
+        height: 100%;
+        max-width: 320px;
+    }
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .enroll-grid {
+        grid-template-columns: 1fr;
+    }
+}

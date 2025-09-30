@@ -1,0 +1,97 @@
+﻿@inject IJSRuntime JS
+
+<div class="modal-overlay" style="@((IsOpen ? "display:flex;" : "display:none;"))">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>@Title</h3>
+            <button class="close-btn" @onclick="CloseModal">×</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="image-upload">
+                <img src="@UserImage" alt="Upload" />
+                <InputFile OnChange="OnFileChanged" />
+            </div>
+
+            @foreach (var field in Fields)
+            {
+                <div class="form-group">
+                    <label>@field.Label</label>
+                    <input type="@field.Type" placeholder="@field.Placeholder" @bind="field.Value" />
+                </div>
+            }
+        </div>
+
+        <div class="modal-footer">
+            <button class="submit-btn" @onclick="SubmitFormAsync">Submit</button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public bool IsOpen { get; set; }
+    [Parameter] public EventCallback<bool> IsOpenChanged { get; set; }
+    [Parameter] public EventCallback<Dictionary<string, string>> OnSubmit { get; set; }
+    [Parameter] public string Title { get; set; } = "Add User";
+
+    private List<FormField> Fields { get; set; } = new();
+    private string UserImage { get; set; } = "https://via.placeholder.com/100";
+
+    protected override void OnInitialized()
+    {
+        Fields = new List<FormField>
+        {
+            new("User Name", "text", "Enter User Name"),
+            new("Registration Number", "text", "Enter Registration Number"),
+            new("Phone Number", "text", "Enter Phone Number"),
+            new("Alternate Phone Number", "text", "Alternate Phone Number"),
+            new("User Email", "email", "Enter Email"),
+            new("First IMEI Number", "text", "Enter First IMEI Number"),
+            new("Second IMEI Number", "text", "Enter Second IMEI Number")
+        };
+    }
+
+    private async Task CloseModal()
+    {
+        IsOpen = false;
+        await IsOpenChanged.InvokeAsync(IsOpen);
+    }
+
+    private async Task SubmitFormAsync()
+    {
+        var data = Fields.ToDictionary(f => f.Label, f => f.Value ?? string.Empty);
+        if (OnSubmit.HasDelegate)
+        {
+            await OnSubmit.InvokeAsync(data);
+        }
+        await CloseModal();
+    }
+
+    private async Task OnFileChanged(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file != null)
+        {
+            using var stream = file.OpenReadStream(maxAllowedSize: 10_000_000); // 10 MB max
+            var buffer = new byte[file.Size];
+            await stream.ReadAsync(buffer, 0, buffer.Length);
+            var base64 = Convert.ToBase64String(buffer);
+            UserImage = $"data:{file.ContentType};base64,{base64}";
+        }
+    }
+
+    public class FormField
+    {
+        public FormField(string label, string type, string placeholder)
+        {
+            Label = label;
+            Type = type;
+            Placeholder = placeholder;
+            Value = string.Empty;
+        }
+        public string Label { get; set; }
+        public string Type { get; set; }
+        public string Placeholder { get; set; }
+        public string Value { get; set; }
+    }
+}

@@ -1,0 +1,142 @@
+﻿@using MDM.Models
+@using System.Net.Http.Json
+@inject HttpClient Http
+
+@code {
+    [Parameter] public int DistributorId { get; set; }
+
+    private List<User> Users = new();
+    private bool IsModalOpen;
+    private User NewUser = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadUsers();
+    }
+
+    private async Task LoadUsers()
+    {
+        try
+        {
+            var res = await Http.GetFromJsonAsync<List<User>>($"/api/Distributors/{DistributorId}/users");
+            Users = res ?? new List<User>();
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error loading users for distributor {DistributorId}: {ex.Message}");
+            Users = new List<User>();
+        }
+    }
+
+    void OnModalChanged(bool isOpen) => IsModalOpen = isOpen;
+
+    private async Task SaveUser(User u)
+    {
+        try
+        {
+            u.DistributorId = DistributorId;
+
+            var dto = new
+            {
+                UserName = u.Username,
+                Email = u.Email,
+                DeviceName = u.DeviceName,
+                PhoneNumber = u.PhoneNumber,
+                AssociatedDevices = u.AssociatedDevices,
+                DistributorId = u.DistributorId
+            };
+
+            var response = await Http.PostAsJsonAsync($"/api/Distributors/{DistributorId}/users", dto);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var createdUser = await response.Content.ReadFromJsonAsync<User>();
+                if (createdUser != null)
+                {
+                    Users.Add(createdUser); // UI instantly update
+                }
+
+                NewUser = new User(); // Reset form
+                IsModalOpen = false;
+            }
+            else
+            {
+                var err = await response.Content.ReadAsStringAsync();
+                Console.Error.WriteLine("Failed to save user: " + err);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine("SaveUser error: " + ex.Message);
+        }
+    }
+}
+
+<div class="nested-table">
+    <div class="table-header">
+        <div class="table-actions-left">
+            <button class="btn enroll-device-btn" @onclick="() => IsModalOpen = true">+ Add User</button>
+        </div>
+    </div>
+
+    <table class="devices-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Device Name</th>
+                <th>Phone Number</th>
+                <th>Associated Devices</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Users.Any())
+            {
+                @foreach (var u in Users)
+                {
+                    <tr>
+                        <td>@u.Username</td>
+                        <td>@u.Email</td>
+                        <td>@u.DeviceName</td>
+                        <td>@u.PhoneNumber</td>
+                        <td>@u.AssociatedDevices</td>
+                        <td class="action-cell">
+                            <button class="btn-action"><i class="fa fa-ellipsis-v"></i></button>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="6">No users found for this distributor.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Add User Modal -->
+<ModalForm TModel="User" Title="Add User" Model="NewUser" IsOpen="IsModalOpen" IsOpenChanged="OnModalChanged" OnSave="SaveUser">
+    <BodyContent>
+        <div class="form-group">
+            <label>Username</label>
+            <input class="form-control" @bind="NewUser.Username" />
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input class="form-control" @bind="NewUser.Email" />
+        </div>
+        <div class="form-group">
+            <label>Device Name</label>
+            <input class="form-control" @bind="NewUser.DeviceName" />
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input class="form-control" @bind="NewUser.PhoneNumber" />
+        </div>
+        <div class="form-group">
+            <label>Associated Devices</label>
+            <input type="number" class="form-control" @bind="NewUser.AssociatedDevices" />
+        </div>
+    </BodyContent>
+</ModalForm>

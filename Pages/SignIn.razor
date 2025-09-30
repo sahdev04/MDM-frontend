@@ -1,0 +1,105 @@
+﻿@page "/"
+@page "/signin"
+@layout Layouts.BlankLayout
+@using MDM.Models
+@inject MDM.Services.AuthService AuthService
+@inject NavigationManager Navigation
+@inject Blazored.LocalStorage.ILocalStorageService LocalStorage
+
+<div class="auth-container">
+    <!-- Left side: Sign In Form -->
+    <div class="auth-form-section">
+        <h2>Sign in</h2>
+        <p>For accessing mobile device controls</p>
+
+        <div class="form-group">
+            <InputField Label="Email" @bind-Value="Model.Email" />
+        </div>
+
+        <div class="form-group">
+            <InputField Label="Password" Type="password" @bind-Value="Model.Password" />
+        </div>
+
+        <div class="links">
+            <a href="/signin-otp">Sign in using email OTP</a>
+            <a href="/forget-password" class="forgot">Forgot Password?</a>
+        </div>
+
+        <!-- Sign in button -->
+        <GradientButton Text="Sign in" OnClick="OnSignIn" />
+
+        <p class="signup-text">
+            Don’t have an account? <a href="/signup">Create now</a>
+        </p>
+
+        <!-- Error or Success message -->
+        @if (!string.IsNullOrEmpty(Message))
+        {
+            <p style="color:@(IsSuccess ? "green" : "red")">@Message</p>
+        }
+    </div>
+
+    <!-- Right side: Illustration + Info -->
+    <div class="auth-info-section">
+        <img src="images/signup-illustration.png" alt="Sign In Illustration" />
+        <h4>Passwordless sign-in</h4>
+        <p>
+            Enhance your MDM experience with fast and secure authentication.
+            Download and install OneAuth for seamless device access and stronger protection.
+        </p>
+        <button class="learn-btn">Learn more</button>
+    </div>
+</div>
+
+@code {
+    // Model for form binding
+    private LoginModel Model { get; set; } = new();
+
+    // Message from API (success or error)
+    private string Message = "";
+
+    // Flag for success/failure
+    private bool IsSuccess = false;
+
+    // Loader (optional, UX improvement)
+    private bool IsLoading = false;
+
+    
+    // Handles the login process
+    private async Task OnSignIn()
+    {
+        // Frontend validation
+        if (string.IsNullOrWhiteSpace(Model.Email) || string.IsNullOrWhiteSpace(Model.Password))
+        {
+            IsSuccess = false;
+            Message = "Email and Password are required.";
+            return;
+        }
+
+        try
+        {
+            IsLoading = true;
+            Message = "";
+            StateHasChanged();
+
+            var (success, msg, token, refreshToken) = await AuthService.LoginAsync(Model);
+
+            IsSuccess = success;
+            Message = msg;
+
+            if (success && !string.IsNullOrEmpty(token))
+            {
+                // Save tokens to localStorage
+                await LocalStorage.SetItemAsync("authToken", token);
+                await LocalStorage.SetItemAsync("refreshToken", refreshToken);
+
+                // Redirect to dashboard (or default page)
+                Navigation.NavigateTo("/enrollment", true);
+            }
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+}

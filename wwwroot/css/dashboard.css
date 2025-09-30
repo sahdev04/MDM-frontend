@@ -1,0 +1,40 @@
+﻿.dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Top Navbar */
+.topbar {
+    height: 60px; 
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+/* Sidebar + Main Content wrapper */
+.dashboard-body {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 60px); 
+}
+
+/* Sidebar */
+.sidebar-container {
+    width: 250px;
+    background: #f5f8fc;
+    border-right: 1px solid #ddd;
+    overflow-y: auto;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f9fafc;
+}

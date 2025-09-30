@@ -1,0 +1,40 @@
+﻿/* InputField */
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+}
+
+    .input-wrapper label {
+        margin-bottom: 5px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+.input-control {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+    background: #F7FAFC;
+}
+
+/* Gradient Button */
+.gradient-btn {
+    background: linear-gradient(90deg, #BB0118, #241C56);
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+    .gradient-btn:hover {
+        opacity: 0.9;
+    }

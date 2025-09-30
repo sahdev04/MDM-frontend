@@ -1,0 +1,36 @@
+﻿<CascadingAuthenticationState>
+    <Router AppAssembly="@typeof(App).Assembly">
+        <Found Context="routeData">
+            <RouteView RouteData="@routeData" DefaultLayout="@typeof(Layouts.MainLayout)" />
+            <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+        </Found>
+        <NotFound>
+            <p>Sorry, page not found.</p>
+        </NotFound>
+    </Router>
+</CascadingAuthenticationState>
+
+@code {
+    [Inject] private MDM.Services.AuthService AuthService { get; set; } = default!;
+
+    private bool _initialized;
+
+    /// Called after first render → restore JWT from localStorage via AuthService.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_initialized)
+        {
+            _initialized = true;
+
+            try
+            {
+                await AuthService.InitializeAsync();
+                StateHasChanged(); // force UI refresh after token restore
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"⚠️ Auth initialization failed: {ex.Message}");
+            }
+        }
+    }
+}

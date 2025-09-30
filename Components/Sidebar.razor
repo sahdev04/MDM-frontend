@@ -1,0 +1,171 @@
+﻿<div class="sidebar">
+    <!-- Devices -->
+    <div class="menu-group">
+        <button class="menu-header" @onclick='() => ToggleMenu("devices")'>
+            Devices
+            <i class="fa @(OpenMenus.Contains("devices") ? "fa-chevron-up" : "fa-chevron-down")"></i>
+        </button>
+
+        @if (OpenMenus.Contains("devices"))
+        {
+            <ul class="menu-list">
+                <li @onclick='() => NavigateTo("devices-list", "/devices")'
+                    class="@(IsActive("devices-list") ? "active-text" : "")">
+                    <span class="dot @(IsActive("devices-list") ? "active" : "")"></span> Devices List
+                </li>
+                <li @onclick='() => NavigateTo("pending-devices", "/devices/pending")'
+                    class="@(IsActive("pending-devices") ? "active-text" : "")">
+                    <span class="dot @(IsActive("pending-devices") ? "active" : "")"></span> Pending Devices
+                </li>
+                <li @onclick='() => NavigateTo("active-devices", "/devices/active")'
+                    class="@(IsActive("active-devices") ? "active-text" : "")">
+                    <span class="dot @(IsActive("active-devices") ? "active" : "")"></span> Active Devices
+                </li>
+                <li @onclick='() => NavigateTo("removed-devices", "/devices/removed")'
+                    class="@(IsActive("removed-devices") ? "active-text" : "")">
+                    <span class="dot @(IsActive("removed-devices") ? "active" : "")"></span> Removed Devices
+                </li>
+                <li @onclick='() => NavigateTo("today-activations", "/devices/today")'
+                    class="@(IsActive("today-activations") ? "active-text" : "")">
+                    <span class="dot @(IsActive("today-activations") ? "active" : "")"></span> Todays Activations
+                </li>
+            </ul>
+        }
+    </div>
+
+    <!-- User List -->
+    <div class="menu-group">
+        <button class="menu-header" @onclick='() => ToggleMenu("users")'>
+            User List
+            <i class="fa @(OpenMenus.Contains("users") ? "fa-chevron-up" : "fa-chevron-down")"></i>
+        </button>
+
+        @if (OpenMenus.Contains("users"))
+        {
+            <ul class="menu-list">
+                <li @onclick='() => NavigateTo("company-list", "/companylist")'
+                    class="@(IsActive("company-list") ? "active-text" : "")">
+                    <span class="dot @(IsActive("company-list") ? "active" : "")"></span> Company List
+                </li>
+                <li @onclick='() => NavigateTo("device-distributor", "/distributors")'
+                    class="@(IsActive("device-distributor") ? "active-text" : "")">
+                    <span class="dot @(IsActive("device-distributor") ? "active" : "")"></span> Device Distributor
+                </li>
+                <li @onclick='() => NavigateTo("users-list", "/users")'
+                    class="@(IsActive("users-list") ? "active-text" : "")">
+                    <span class="dot @(IsActive("users-list") ? "active" : "")"></span> Users
+                </li>
+                <li @onclick='() => NavigateTo("user-list", "/appusers")'
+                    class="@(IsActive("user-list") ? "active-text" : "")">
+                    <span class="dot @(IsActive("user-list") ? "active" : "")"></span> Users List
+                </li>
+            </ul>
+        }
+    </div>
+
+    <!-- QR Code Enrollment -->
+    <div class="menu-group">
+        <button class="menu-header" @onclick='() => ToggleMenu("qr")'>
+            QR Code Enrollment
+            <i class="fa @(OpenMenus.Contains("qr") ? "fa-chevron-up" : "fa-chevron-down")"></i>
+        </button>
+
+        @if (OpenMenus.Contains("qr"))
+        {
+            <ul class="menu-list">
+                <li @onclick='() => NavigateTo("running-enrollment", "/running-device-enrollment")'
+                    class="@(IsActive("running-enrollment") ? "active-text" : "")">
+                    <span class="dot @(IsActive("running-enrollment") ? "active" : "")"></span> Running Device Enrollment
+                </li>
+                <li @onclick='() => NavigateTo("new-enrollment", "/new-device-enrollment")'
+                    class="@(IsActive("new-enrollment") ? "active-text" : "")">
+                    <span class="dot @(IsActive("new-enrollment") ? "active" : "")"></span> New Device Enrollment
+                </li>
+                <li @onclick='() => NavigateTo("kiosk-mode", "/kioskmode")'
+                    class="@(IsActive("kiosk-mode") ? "active-text" : "")">
+                    <span class="dot @(IsActive("kiosk-mode") ? "active" : "")"></span> Kiosk Mode
+                </li>
+            </ul>
+        }
+    </div>
+
+    <!-- Apple -->
+    <div class="menu-group">
+        <button class="menu-header" @onclick='() => ToggleMenu("apple")'>
+            Apple
+            <i class="fa @(OpenMenus.Contains("apple") ? "fa-chevron-up" : "fa-chevron-down")"></i>
+        </button>
+
+        @if (OpenMenus.Contains("apple"))
+        {
+            <ul class="menu-list">
+                <li @onclick='() => NavigateTo("apple-enrollment", "/apple-enrollment")'
+                    class="@(IsActive("apple-enrollment") ? "active-text" : "")">
+                    <span class="dot @(IsActive("apple-enrollment") ? "active" : "")"></span> Apple Enrollment
+                </li>
+                <li @onclick='() => NavigateTo("apns-certificate", "/apns-certificate")'
+                    class="@(IsActive("apns-certificate") ? "active-text" : "")">
+                    <span class="dot @(IsActive("apns-certificate") ? "active" : "")"></span> APNs Certificate
+                </li>
+            </ul>
+        }
+    </div>
+</div>
+
+@code {
+    [Inject] private NavigationManager NavigationManager { get; set; }
+
+    private HashSet<string> OpenMenus { get; set; } = new() { "devices" };
+
+    // Default empty (no red)
+    private string ActiveItem { get; set; } = "";
+
+    protected override void OnInitialized()
+    {
+        // Detect current URL and set active item
+        var uri = NavigationManager.Uri.ToLower();
+
+        if (uri.Contains("/devices/pending"))
+            ActiveItem = "pending-devices";
+        else if (uri.Contains("/devices/active"))
+            ActiveItem = "active-devices";
+        else if (uri.Contains("/devices/removed"))
+            ActiveItem = "removed-devices";
+        else if (uri.Contains("/devices/today"))
+            ActiveItem = "today-activations";
+        else if (uri.EndsWith("/devices"))
+            ActiveItem = "devices-list";
+        else if (uri.Contains("/company-list"))
+            ActiveItem = "company-list";
+        else if (uri.Contains("/device-distributor"))
+            ActiveItem = "device-distributor";
+        else if (uri.Contains("/users"))
+            ActiveItem = "users-list";
+        else if (uri.Contains("/running-enrollment"))
+            ActiveItem = "running-enrollment";
+        else if (uri.Contains("/new-enrollment"))
+            ActiveItem = "new-enrollment";
+        else if (uri.Contains("/kiosk-mode"))
+            ActiveItem = "kiosk-mode";
+        else if (uri.Contains("/apple-enrollment"))
+            ActiveItem = "apple-enrollment";
+        else if (uri.Contains("/apns-certificate"))
+            ActiveItem = "apns-certificate";
+    }
+
+    private void ToggleMenu(string menu)
+    {
+        if (OpenMenus.Contains(menu))
+            OpenMenus.Remove(menu);
+        else
+            OpenMenus.Add(menu);
+    }
+
+    private void NavigateTo(string item, string url)
+    {
+        ActiveItem = item; // set active
+        NavigationManager.NavigateTo(url);
+    }
+
+    private bool IsActive(string item) => ActiveItem == item;
+}

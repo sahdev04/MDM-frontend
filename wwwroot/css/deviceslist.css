@@ -1,0 +1,216 @@
+﻿html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.page-container {
+    padding: 20px 25px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 6px;
+}
+
+.page-subtitle {
+    font-size: 13px;
+    margin-bottom: 15px;
+    color: #555;
+    background: #f5f7fa;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #159AFF;
+}
+
+/* Header row (actions + records info) */
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.table-actions-left,
+.table-actions-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.records-info {
+    font-size: 13px;
+    color: #444;
+    font-weight: 500;
+    margin-right: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Buttons */
+.btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+    font-weight: 500;
+}
+
+.btn-icon {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #444;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .btn-icon:hover {
+        background: #f3f4f6;
+    }
+
+/* Table */
+.devices-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+    .devices-table th,
+    .devices-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #f0f0f0;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    .devices-table th {
+        font-weight: 600;
+        font-size: 13px;
+        color: #444;
+        background: #F2F4F7;
+    }
+
+    .devices-table td a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .devices-table td a:hover {
+            text-decoration: underline;
+        }
+
+    .devices-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+/* Status */
+.status-active {
+    color: #0A9149;
+    font-weight: 600;
+}
+
+/* Action button inside table */
+.btn-action {
+    background: none;
+    border: none;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    color: #555;
+}
+
+    .btn-action:hover {
+        color: #111;
+    }
+
+/* Footer */
+.table-footer {
+    font-size: 12px;
+    color: #666;
+    margin-top: 8px;
+    text-align: right;
+}
+/* Status Badges */
+
+.status-active {
+    color: #0A9149;
+    font-weight: 600;
+}
+
+.status-pending {
+    color: #95A610;
+    font-weight: 600;
+}
+
+.status-removed {
+    color: #B00020;
+    font-weight: 600;
+}
+
+/* Dropdown Action Styles */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-action {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    font-size: 16px;
+    color: #444;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 35px;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    min-width: 150px;
+}
+
+    .dropdown-menu button {
+        display: block;
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+        font-size: 14px;
+        color: #333;
+    }
+
+        .dropdown-menu button:hover {
+            background-color: #f4f4f4;
+        }
+

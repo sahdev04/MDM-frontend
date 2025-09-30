@@ -1,0 +1,27 @@
+﻿@using Microsoft.AspNetCore.Components
+
+<div class="input-wrapper">
+    <label>@Label</label>
+    <input value="@Value"
+           @oninput="OnInputChanged"
+           type="@Type"
+           placeholder="@Label"
+           class="input-control" />
+</div>
+
+@code {
+    [Parameter] public string Label { get; set; } = string.Empty;
+    [Parameter] public string Type { get; set; } = "text";
+
+    [Parameter] public string Value { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    private async Task OnInputChanged(ChangeEventArgs e)
+    {
+        if (e.Value is string newValue)
+        {
+            Value = newValue;
+            await ValueChanged.InvokeAsync(newValue); // notify parent
+        }
+    }
+}

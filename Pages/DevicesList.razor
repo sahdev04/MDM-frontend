@@ -1,0 +1,254 @@
+﻿@page "/devices"
+@page "/devices/{filter?}"
+
+@layout MDM.Layouts.DashboardLayout
+@using MDM.Models
+@using MDM.Components 
+@inject HttpClient Http 
+
+<div class="page-container"> @*Main page container *@
+    <h2 class="page-title">@PageTitle</h2>  @* Dynamic page title *@
+
+    @if (CurrentFilter == "all") @* Show subtitle only for "all" filter *@
+    {
+        <p class="page-subtitle">
+            Devices enrolled and already being managed are listed here.
+        </p>
+    }
+
+    @* Table Header Section *@
+    <div class="table-header">
+        <div class="table-actions-left"> @* Left actions *@
+            @if (CurrentFilter == "all") @* Show enroll button only in "all" filter *@
+            {
+                <button class="btn enroll-device-btn" @onclick="() => IsModalOpen = true">+ Enroll Device</button>
+            }
+            <button class="btn-icon" title="Filter"> @* Filter button *@
+                <i class="fa fa-filter"></i>
+            </button>
+        </div>
+
+        <div class="table-actions-right"> @* Right actions *@
+            <span class="records-info">
+                <i class="fa fa-database"></i> Total Records: @FilteredDevices.Count @* Records count *@
+            </span>
+
+            <button class="btn-icon" title="Search"> @* Search button *@
+                <i class="fa fa-search"></i>
+            </button>
+
+            <button class="btn-icon" title="Download"> @* Download button *@
+                <i class="fa fa-download"></i>
+            </button>
+
+            <button class="btn-icon" title="Refresh" @onclick="LoadDevices"> @* Refresh button *@
+                <i class="fa fa-sync-alt"></i>
+            </button>
+        </div>
+    </div>
+
+    @* Devices Table *@
+    <table class="devices-table">
+        <thead>
+            <tr>
+                <th><input type="checkbox" /></th> @* Select all checkbox *@
+                <th>Username</th>
+                <th>Email</th>
+                <th>Device Name</th>
+                <th>Requested Time</th>
+                <th>Enrolled Time</th>
+                <th>Status</th>
+                <th>Action</th>
+                <th>Enrollment Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (FilteredDevices is not null && FilteredDevices.Any()) @* Show devices if available *@
+            {
+                @foreach (var device in FilteredDevices) @* Loop through devices *@
+                {
+                    <tr>
+                        <td><input type="checkbox" /></td> @* Row checkbox *@
+                        <td>@device.Username</td>
+                        <td>@device.Email</td>
+                        <td><a href="#">@device.DeviceName</a></td> @* Device name clickable *@
+                        <td>@device.RequestedTime?.ToString("MMM d, yyyy hh:mm tt")</td> @* Requested time formatted *@
+                        <td>@device.EnrolledTime?.ToString("MMM d, yyyy hh:mm tt")</td> @* Enrolled time formatted *@
+                        <td>
+                            <span class="@GetStatusClass(device.Status)"> @* Status badge *@
+                                @device.Status
+                            </span>
+                        </td>
+                        <td class="action-cell"> @* Action dropdown *@
+                            <div class="dropdown">
+                                <button class="btn-action" @onclick="() => ToggleDropdown(device)">
+                                    <i class="fa fa-ellipsis-h"></i>
+                                </button>
+                                @if (Equals(OpenDropdownDevice, device)) @* Show dropdown only for selected row *@
+                                {
+                                    <div class="dropdown-menu">
+                                        <button @onclick="() => UpdateStatus(device, StatusActive)">Mark as Active</button>
+                                        <button @onclick="() => UpdateStatus(device, StatusRemoved)">Mark as Removed</button>
+                                        <button @onclick="() => DeleteDevice(device)">Delete</button>
+                                    </div>
+                                }
+                            </div>
+                        </td>
+                        <td>@device.EnrollmentType</td>
+                    </tr>
+                }
+            }
+            else @* If no devices available *@
+            {
+                <tr>
+                    <td colspan="9" class="text-center">No records found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @* Table Footer *@
+    <div class="table-footer">
+        Rows per page: 25 · 1 - @FilteredDevices?.Count of Total Records
+    </div>
+</div>
+
+@* Modal Form for adding new devices *@
+<ModalForm TModel="Device"
+           IsOpen="@IsModalOpen"
+           IsOpenChanged="@((v) => IsModalOpen = v)"
+           Title="Enroll New Device"
+           Model="@NewDevice"
+           OnSave="AddDevice">
+
+    <BodyContent>
+        @* Username input *@
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" @bind="NewDevice.Username" />
+        </div>
+        @* Email input *@
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" @bind="NewDevice.Email" />
+        </div>
+        @* Device Name input *@
+        <div class="form-group">
+            <label>Device Name</label>
+            <input type="text" @bind="NewDevice.DeviceName" />
+        </div>
+        @* Enrollment type dropdown *@
+        <div class="form-group">
+            <label>Enrollment Type</label>
+            <select @bind="NewDevice.EnrollmentType">
+                <option>New Device Enrollment</option>
+                <option>Multi App Kiosk Mode</option>
+                <option>Single App Kiosk Mode</option>
+                <option>Running Device Enrollment</option>
+            </select>
+        </div>
+    </BodyContent>
+</ModalForm>
+
+@code {
+    private const string StatusActive = "Active"; // Constant for Active status
+    private const string StatusRemoved = "Removed"; // Constant for Removed status
+
+    [Parameter] public string? filter { get; set; } // Optional filter from route
+    [Inject] private NavigationManager NavigationManager { get; set; } // For navigation
+
+    private bool IsModalOpen { get; set; } // Modal open/close state
+    private Device? OpenDropdownDevice { get; set; } // Currently opened dropdown device
+    private Device NewDevice { get; set; } = new(); // Model for new device
+
+    private string CurrentFilter { get; set; } = "all"; // Default filter
+    private string PageTitle { get; set; } = "Devices List"; // Default page title
+
+    public List<Device> Devices { get; set; } = new(); // All devices list
+
+    // Return filtered devices based on current filter
+    private List<Device> FilteredDevices => CurrentFilter switch
+    {
+        "pending" => Devices.Where(d => d.Status == "Pending").ToList(),
+        "active" => Devices.Where(d => d.Status == "Active").ToList(),
+        "removed" => Devices.Where(d => d.Status == "Removed").ToList(),
+        "today" => Devices.Where(d => d.EnrolledTime?.Date == DateTime.Today).ToList(),
+        _ => Devices
+    };
+
+    // Load devices on page initialization
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDevices();
+    }
+
+    // Update filter and page title when parameters change
+    protected override void OnParametersSet()
+    {
+        CurrentFilter = filter?.ToLower() ?? "all";
+
+        PageTitle = CurrentFilter switch
+        {
+            "pending" => "Pending Devices",
+            "active" => "Active Devices",
+            "removed" => "Removed Devices",
+            "today" => "Today's Activations",
+            _ => "Devices List"
+        };
+    }
+
+    // Fetch all devices from API
+    private async Task LoadDevices()
+    {
+        Devices = await Http.GetFromJsonAsync<List<Device>>("/api/Devices") ?? new();
+        StateHasChanged();
+    }
+
+    // Add a new device
+    private async Task AddDevice(Device? newDevice)
+    {
+        if (newDevice is null) return;
+
+        var response = await Http.PostAsJsonAsync("api/Devices", newDevice);
+        if (response.IsSuccessStatusCode)
+        {
+            await LoadDevices();
+            NewDevice = new Device(); // Reset form
+        }
+    }
+
+    // Update device status (Active/Removed)
+    private async Task UpdateStatus(Device device, string newStatus)
+    {
+        device.Status = newStatus;
+        await Http.PutAsJsonAsync($"api/Devices/{device.Id}", device);
+        OpenDropdownDevice = null;
+        await LoadDevices();
+    }
+
+    // Delete a device
+    private async Task DeleteDevice(Device device)
+    {
+        await Http.DeleteAsync($"api/Devices/{device.Id}");
+        OpenDropdownDevice = null;
+        await LoadDevices();
+    }
+
+    // Toggle dropdown open/close
+    private void ToggleDropdown(Device device)
+    {
+        if (Equals(OpenDropdownDevice, device))
+            OpenDropdownDevice = null;
+        else
+            OpenDropdownDevice = device;
+    }
+
+    // Return CSS class based on status
+    private string GetStatusClass(string status) => status switch
+    {
+        "Active" => "status-badge status-active",
+        "Pending" => "status-badge status-pending",
+        "Removed" => "status-badge status-removed",
+        _ => "status-badge"
+    };
+}

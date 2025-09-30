@@ -1,0 +1,127 @@
+﻿html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Main Content Wrapper */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #F7FAFC;
+    
+}
+
+/* Enrollment Section */
+.enrollment-section {
+    padding: 25px 35px;
+}
+
+    .enrollment-section h2 {
+        margin-bottom: 20px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #222;
+    }
+
+/* 2 Column Grid */
+.enrollment-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    margin-bottom: 50px;
+    align-items: flex-start;
+}
+
+/* Steps Section */
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.step-card {
+    display: flex;
+    align-items: flex-start;
+    background: #F2F4F7;
+    padding: 18px 20px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: all 0.2s ease-in-out;
+    
+}
+
+    .step-card:hover {
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    background: #DAE5F2;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 42px;
+    font-weight: bold;
+    margin-right: 15px;
+    color: #000;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.step-card h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #111;
+}
+
+.step-card p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Illustration Right Side */
+.illustration {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    height: 100%;
+    display: flex;
+}
+
+    .illustration img {
+        width: 100%;
+        height: 100%; 
+        object-fit: cover; 
+        border-radius: 4px;
+    }
+
+/*  Responsive Design */
+
+
+@media (max-width: 992px) {
+    .enrollment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .illustration {
+        margin-top: 20px;
+    }
+}
+
+/* Mobiles (max 600px) */
+@media (max-width: 600px) {
+    .step-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .step-number {
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+}

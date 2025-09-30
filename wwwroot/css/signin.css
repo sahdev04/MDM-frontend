@@ -1,0 +1,99 @@
+﻿html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    margin: 50px auto;
+    max-width: 913px;
+}
+
+.auth-form-section {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .auth-form-section h2 {
+        margin-bottom: 10px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .auth-form-section p {
+        margin-bottom: 20px;
+        color: #666;
+    }
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.links {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+    .links a {
+        text-decoration: none;
+        color: #b40036;
+    }
+
+    .links .forgot {
+        color: #d9534f;
+    }
+
+.signup-text {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+    .signup-text a {
+        color: #b40036;
+        text-decoration: none;
+    }
+
+.auth-info-section {
+    flex: 1;
+    background: #fafafa;
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .auth-info-section img {
+        max-width: 200px;
+        margin: 0 auto 20px;
+    }
+
+    .auth-info-section h4 {
+        margin-bottom: 10px;
+        font-size: 18px;
+    }
+
+    .auth-info-section p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+.learn-btn {
+    background: #f5d7dc;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}

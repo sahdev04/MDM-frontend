@@ -1,0 +1,112 @@
+﻿html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    margin: 50px auto;
+    max-width: 913px;
+}
+
+.auth-form-section {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .auth-form-section h2 {
+        margin-bottom: 10px;
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    .auth-form-section p {
+        margin-bottom: 20px;
+        color: #000;
+    }
+
+.form-group {
+    margin-bottom: 15px;
+
+}
+
+.links {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+    .links a {
+        color: #B00020;
+        text-decoration: none; 
+        border-bottom: 1px solid #B00020; 
+        padding-bottom: 0.5px; 
+    }
+
+    .links .forgot {
+        text-decoration: none;
+        color: #B00020;
+    }
+
+.signup-text {
+    margin-top: 10px;
+    font-size: 14px;
+    color:#000;
+
+}
+
+    .signup-text a {
+        color: #B00020;
+        text-decoration: none; /* default underline remove */
+        border-bottom: 1px solid #B00020; /* patli line */
+        padding-bottom: 0.05px;
+    }
+
+.auth-info-section {
+    flex: 1;
+    background: #fafafa;
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .auth-info-section img {
+        width: 268px; /* fixed width */
+        height: 268px; /* fixed height */
+        object-fit: cover; /* maintain aspect ratio & crop if needed */
+        margin: 0 auto 20px;
+    }
+
+    .auth-info-section h4 {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    .auth-info-section p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+.learn-btn {
+    background: #FDE9ED;
+    border: none;
+    width: 168px;
+    height: 42px;
+    border-radius: 70px;
+    cursor: pointer;
+    font-size: 14px;
+    display: block; /* ← important */
+    margin: 0 auto; /* ← horizontal centre */
+}

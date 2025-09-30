@@ -1,0 +1,28 @@
+﻿<tr>
+    <!-- Toggle cell to expand/collapse the accordion -->
+    <td class="accordion-toggle" @onclick="Toggle">
+        <!-- Display different icon based on expansion state -->
+        <i class="fa @(IsExpanded ? "fa-chevron-down" : "fa-chevron-right")"></i>
+    </td>
+    <!-- Main content of the row passed from parent -->
+    @ChildContent
+</tr>
+
+@if (IsExpanded)
+{
+    <tr>
+        <!-- Expanded content row spanning all columns -->
+        <td colspan="7" class="accordion-content">
+            @ExpandedContent
+        </td>
+    </tr>
+}
+
+@code {
+    private bool IsExpanded { get; set; } // Tracks if the accordion row is expanded
+
+    [Parameter] public RenderFragment? ChildContent { get; set; } // Content to display in main row
+    [Parameter] public RenderFragment? ExpandedContent { get; set; } // Content to display when expanded
+
+    private void Toggle() => IsExpanded = !IsExpanded; // Toggle the expansion state
+}

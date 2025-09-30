@@ -1,0 +1,152 @@
+﻿@using MDM.Models
+@inject HttpClient Http
+
+@code {
+    private List<Company> Companies = new();
+
+    private bool IsModalOpen;
+    private Distributor NewDistributor = new();
+    private int SelectedCompanyId;
+    private string AssociatedDevicesText { get; set; } = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Fetch companies including distributors
+        Companies = await Http.GetFromJsonAsync<List<Company>>("/api/Company") ?? new List<Company>();
+    }
+
+    private void OnModalChanged(bool isOpen) => IsModalOpen = isOpen;
+
+    private async Task SaveDistributor(Distributor distributor)
+    {
+        if (SelectedCompanyId == 0) return;
+
+        // Convert comma-separated text to list
+        distributor.AssociatedDevices = AssociatedDevicesText
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToList();
+
+        var response = await Http.PostAsJsonAsync($"/api/Company/{SelectedCompanyId}/distributors", distributor);
+
+        if (response.IsSuccessStatusCode)
+        {
+            var savedDistributor = await response.Content.ReadFromJsonAsync<Distributor>();
+            var company = Companies.FirstOrDefault(c => c.Id == SelectedCompanyId);
+
+            if (company != null)
+            {
+                company.Distributors ??= new List<Distributor>();
+                company.Distributors.Add(savedDistributor ?? distributor);
+            }
+
+            // Reset modal
+            NewDistributor = new Distributor();
+            AssociatedDevicesText = string.Empty;
+            SelectedCompanyId = 0;
+            IsModalOpen = false;
+        }
+        else
+        {
+            var error = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("API Error: " + error);
+        }
+    }
+}
+
+<div class="page-container">
+    <h2 class="page-title">Device Distributor</h2>
+
+    <div class="table-header">
+        <div class="table-actions-left">
+            <button class="btn enroll-device-btn" @onclick="() => IsModalOpen = true">
+                + Device Distributor
+            </button>
+        </div>
+    </div>
+
+    <table class="devices-table">
+        <thead>
+            <tr>
+                <th>Company Name</th>
+                <th>Company Email</th>
+                <th>Device Name</th>
+                <th>Phone Number</th>
+                <th>Associated Devices</th>
+                <th colspan="2">Distributors</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var company in Companies)
+            {
+                <AccordionRow>
+                    <ChildContent>
+                        <td>@company.Username</td>
+                        <td>@company.Email</td>
+                        <td>@company.DeviceName</td>
+                        <td>@company.PhoneNumber</td>
+                        <td>@company.AssociatedDevices</td>
+                        <td colspan="2">Click to view distributors</td>
+                    </ChildContent>
+
+                    <ExpandedContent>
+                        @if (company.Distributors == null || !company.Distributors.Any())
+                        {
+                            <p style="padding:8px;"><em>No distributors found.</em></p>
+                        }
+                        else
+                        {
+                            <table class="nested-distributors">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Device Name</th>
+                                        <th>Phone Number</th>
+                                        <th>Associated Devices</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var dist in company.Distributors)
+                                    {
+                                        <tr>
+                                            <td>@dist.UserName</td>
+                                            <td>@dist.Email</td>
+                                            <td>@dist.DeviceName</td>
+                                            <td>@dist.PhoneNumber</td>
+                                            <td>@string.Join(", ", dist.AssociatedDevices)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                    </ExpandedContent>
+                </AccordionRow>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal for adding distributor -->
+<ModalForm TModel="Distributor" Title="Add Distributor" Model="NewDistributor"
+           IsOpen="IsModalOpen" IsOpenChanged="OnModalChanged" OnSave="SaveDistributor">
+    <BodyContent>
+        <div class="form-group">
+            <label>Select Company</label>
+            <select class="form-control" @bind="SelectedCompanyId">
+                <option value="">-- Select Company --</option>
+                @foreach (var c in Companies)
+                {
+                    <option value="@c.Id">@c.Username</option>
+                }
+            </select>
+        </div>
+        <div class="form-group"><label>Username</label><input class="form-control" @bind="NewDistributor.UserName" /></div>
+        <div class="form-group"><label>Email</label><input class="form-control" @bind="NewDistributor.Email" /></div>
+        <div class="form-group"><label>Device Name</label><input class="form-control" @bind="NewDistributor.DeviceName" /></div>
+        <div class="form-group"><label>Phone Number</label><input class="form-control" @bind="NewDistributor.PhoneNumber" /></div>
+        <div class="form-group">
+            <label>Associated Devices (comma separated)</label>
+            <input type="text" class="form-control" @bind="AssociatedDevicesText" />
+        </div>
+    </BodyContent>
+</ModalForm>

@@ -1,0 +1,61 @@
+﻿@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+@implements IDisposable
+
+<div class="main-layout">
+    @if (showLayout)
+    {
+        <!-- Navbar full width -->
+        <Navbar />
+
+        <!-- Main content area with sidebar + page content -->
+        <div class="layout-body" style="display:flex;">
+            <!-- Sidebar -->
+            <Sidebar />
+
+            <!-- Page content -->
+            <div class="content-area" style="flex:1; padding:20px;">
+                @Body
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Only page content (no navbar/sidebar) -->
+        <div class="content-area" style="flex:1; padding:20px;">
+            @Body
+        </div>
+    }
+</div>
+
+@code {
+    private bool showLayout = true;
+
+    //  Navbar + Sidebar hidden
+    private readonly string[] hideOn = new[] { "signin", "signup" };
+
+    protected override void OnInitialized()
+    {
+        UpdateLayoutVisibility();
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        UpdateLayoutVisibility();
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void UpdateLayoutVisibility()
+    {
+        var relative = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?')[0];
+        var firstSegment = relative.Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
+
+        showLayout = !hideOn.Contains(firstSegment, StringComparer.OrdinalIgnoreCase);
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+}

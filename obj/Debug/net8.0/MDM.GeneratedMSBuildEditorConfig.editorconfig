@@ -1,0 +1,149 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = MDM
+build_property.RootNamespace = MDM
+build_property.ProjectDir = D:\Drawerimage\MDM\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\Drawerimage\MDM
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/Drawerimage/MDM/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Components/AccordionRow.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBY2NvcmRpb25Sb3cucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Components/AddUserModel.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBZGRVc2VyTW9kZWwucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Components/DistributorList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xEaXN0cmlidXRvckxpc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Components/GradientButton.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xHcmFkaWVudEJ1dHRvbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Components/InputField.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xJbnB1dEZpZWxkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Components/ModalForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xNb2RhbEZvcm0ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Components/Navbar.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xOYXZiYXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Components/Sidebar.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaWRlYmFyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Components/UserList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xVc2VyTGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Layouts/BlankLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xCbGFua0xheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Layouts/DashboardLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xEYXNoYm9hcmRMYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/AppUser.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXBwVXNlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/CompanyList.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ29tcGFueUxpc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/DevicesInformation.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGV2aWNlc0luZm9ybWF0aW9uLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/DevicesList.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGV2aWNlc0xpc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/DistributorPage.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGlzdHJpYnV0b3JQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/Enrollment.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW5yb2xsbWVudC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/ForgetPassword.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9yZ2V0UGFzc3dvcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/KioskMode.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2lvc2tNb2RlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/NewDeviceEnrollment.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTmV3RGV2aWNlRW5yb2xsbWVudC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/RunningDeviceEnrollment.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUnVubmluZ0RldmljZUVucm9sbG1lbnQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/SignIn.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2lnbkluLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/SigninOtp.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2lnbmluT3RwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/SignUp.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2lnblVwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/UsersPage.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlcnNQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Layouts/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xNYWluTGF5b3V0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-q4p9owbsd0
+
+[D:/Drawerimage/MDM/Layouts/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xOYXZNZW51LnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-165gd8lsn2
+
+[D:/Drawerimage/MDM/Pages/_Host.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Drawerimage/MDM/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

@@ -1,0 +1,94 @@
+﻿@page "/kioskmode"
+@layout MDM.Layouts.DashboardLayout
+
+<div class="kiosk-page">
+
+    <!-- MAIN CARD -->
+    <div class="kiosk-card">
+
+        <!-- Card Header -->
+        <div class="kiosk-card-header">
+            <div class="kiosk-title">
+                <h3>Kiosk Mode</h3>
+            </div>
+
+            <!-- Simple HTML radios (Single / Multi App) -->
+            <div class="kiosk-mode-toggle">
+                <label class="mode-label">
+                    <input type="radio" name="mode" value="single" checked />
+                    <span>Single App</span>
+                </label>
+                <label class="mode-label">
+                    <input type="radio" name="mode" value="multi" />
+                    <span>Multi App</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Controls row -->
+        <div class="kiosk-controls">
+            <div class="controls-left">
+                <select class="app-select">
+                    <option>Select APP</option>
+                </select>
+
+                <button class="btn-submit">Submit</button>
+            </div>
+        </div>
+
+        <!-- Store Screenshot (Google Play image) -->
+        <div class="store-wrapper">
+            <div class="store-card">
+                <img src="images/google.png" alt="Google Play Screenshot" class="googleplay-full" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Kiosk Enrollment section -->
+    <section class="kiosk-enrollment">
+        <h4 class="enroll-heading">Kiosk Enrollment</h4>
+
+        <div class="enroll-grid1">
+            <!-- Steps column -->
+            <div class="enroll-steps">
+                <div class="step-card1">
+                    <div class="step-number1">1</div>
+                    <div class="step-body">
+                        <h5>Step</h5>
+                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                    </div>
+                </div>
+
+                <div class="step-card1">
+                    <div class="step-number1">2</div>
+                    <div class="step-body">
+                        <h5>Step</h5>
+                        <p>Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                    </div>
+                </div>
+
+                <div class="step-card1">
+                    <div class="step-number1">3</div>
+                    <div class="step-body">
+                        <h5>Step</h5>
+                        <p>It has survived not only five centuries, but also the leap into electronic typesetting.</p>
+                    </div>
+                </div>
+
+                <div class="step-card1">
+                    <div class="step-number1">4</div>
+                    <div class="step-body">
+                        <h5>Step</h5>
+                        <p>Remaining essentially unchanged. Popularised in the 1960s with the release of Letraset sheets.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illustration column -->
+            <div class="enroll-illustration">
+                <img src="images/illustration2.png" alt="Kiosk Illustration" />
+            </div>
+        </div>
+    </section>
+
+</div>

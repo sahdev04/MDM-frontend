@@ -1,0 +1,59 @@
+﻿@typeparam TModel  
+
+<div class="modal-backdrop @(IsOpen ? "" : "hidden")"> <!-- Show or hide backdrop based on IsOpen -->
+    <div class="modal"> <!-- Modal container -->
+        <div class="modal-header"> <!-- Header section -->
+            <h3>@Title</h3> <!-- Display modal title -->
+            <button class="btn-close" @onclick="Close">×</button> <!-- Close button triggers Close method -->
+        </div>
+
+        <div class="modal-body"> <!-- Body section -->
+            @if (BodyContent is not null) 
+            {
+                @BodyContent <!-- Render custom body content -->
+            }
+            else
+            {
+                <p>No content provided.</p> <!-- Fallback if no content -->
+            }
+        </div>
+
+        <div class="modal-footer"> <!-- Footer section -->
+            <button class="btn btn-secondary" @onclick="Close">Cancel</button> <!-- Cancel button closes modal -->
+            <button class="btn btn-primary" @onclick="Save">Save</button> <!-- Save button triggers Save method -->
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public bool IsOpen { get; set; } // Controls modal visibility
+    [Parameter] public EventCallback<bool> IsOpenChanged { get; set; } // Notify parent component when IsOpen changes
+
+    [Parameter] public string Title { get; set; } = "Modal Form"; // Default modal title
+
+    [Parameter] public TModel Model { get; set; } = default!; // Generic model bound to modal
+
+    [Parameter] public RenderFragment? BodyContent { get; set; } // Optional body content to render
+
+    [Parameter] public EventCallback<TModel> OnSave { get; set; } // Callback triggered when Save is clicked
+
+    private async Task Save()
+    {
+        if (Model is not null) // Ensure model is not null before saving
+        {
+            await OnSave.InvokeAsync(Model); // Invoke OnSave callback
+        }
+
+        await Close(); // Close modal after saving
+
+        if (typeof(TModel).GetConstructor(Type.EmptyTypes) != null) // Check if TModel has a parameterless constructor
+        {
+            Model = Activator.CreateInstance<TModel>()!; // Reset model to a new instance
+        }
+    }
+
+    private async Task Close()
+    {
+        await IsOpenChanged.InvokeAsync(false); // Notify parent to close modal
+    }
+}
