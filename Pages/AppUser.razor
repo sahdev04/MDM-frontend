@@ -1,8 +1,8 @@
-﻿@page "/appusers"  
-@layout MDM.Layouts.DashboardLayout  
-@using MDM.Models  
-@inject HttpClient Http  /* Inject HttpClient for API calls */
-@inject IJSRuntime JS  // Inject JS runtime for browser interactions (alerts, confirm, etc.) 
+﻿@page "/appusers"
+@layout MDM.Layouts.DashboardLayout
+@using MDM.Models
+@inject HttpClient Http
+@inject IJSRuntime JS
 
 <div class="page-container">
     <h2 class="page-title">App Users List</h2>
@@ -10,15 +10,23 @@
     <!-- Header section with actions -->
     <div class="table-header">
         <div class="table-actions-left">
-            <!-- Button to open Add User modal -->
             <button class="btn enroll-device-btn" @onclick="OpenAddUser">+ Add Users</button>
+            <button class="btn-icon" title="Filter"><i class="fa fa-filter"></i></button>
+            <button class="btn-icon" title="More">
+                <i class="fa fa-ellipsis-h"></i>
+            </button>
         </div>
         <div class="table-actions-right">
-            <!-- Shows total record count -->
             <span class="records-info">
                 <i class="fa fa-database"></i> Total Records: @(AppUsers?.Count ?? 0)
             </span>
-            <!-- Refresh button to reload users -->
+            <button class="btn-icon" title="Search">
+                <i class="fa fa-search"></i>
+            </button>
+
+            <button class="btn-icon" title="Download">
+                <i class="fa fa-download"></i>
+            </button>
             <button class="btn-icon" title="Refresh" @onclick="LoadAppUsers">
                 <i class="fa fa-sync-alt"></i>
             </button>
@@ -40,12 +48,11 @@
             </tr>
         </thead>
         <tbody>
-            @if (AppUsers != null && AppUsers.Any()) /* Check if data exists */
+            @if (AppUsers != null && AppUsers.Any())
             {
-                @foreach (var user in AppUsers) /* Loop through all users */
+                @foreach (var user in AppUsers)
                 {
                     <tr>
-                        <!-- Display user details -->
                         <td>@user.UserName</td>
                         <td>@user.RegistrationNumber</td>
                         <td>@user.PhoneNumber</td>
@@ -53,38 +60,37 @@
                         <td>@user.UserEmail</td>
                         <td>@user.FirstImeiNumber</td>
                         <td>@user.SecondImeiNumber</td>
-                        <td>
-                           @* Edit user button  *@
-                            <button class="btn-action" @onclick="() => EditUser(user)">
-                                <i class="fa fa-ellipsis-h"></i>
-                            </button>
-                           @* Delete user button *@
-                            <button class="btn-danger" @onclick="() => DeleteUser(user.Id)">
-                                <i class="fa fa-trash"></i>
-                            </button>
+                        <td class="action-cell">
+                            <div class="dropdown @(OpenDropdownUser == user ? "open" : "")">
+                                <button class="btn-action" @onclick="() => ToggleDropdown(user)">
+                                    <i class="fa fa-ellipsis-h"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <button @onclick="() => EditUser(user)">Edit</button>
+                                    <button @onclick="() => DeleteUser(user.Id)">Delete</button>
+                                </div>
+                            </div>
                         </td>
                     </tr>
                 }
             }
             else
             {
-                <!-- Show message if no records -->
                 <tr><td colspan="8">No records found.</td></tr>
             }
         </tbody>
     </table>
 </div>
 
-@* Add/Edit Modal Component *@
+<!-- Add/Edit Modal Component -->
 <ModalForm TModel="MDM.Models.AppUser"
-           Title="@((IsEdit ? "Edit" : "Add") + " User")" 
-           Model="EditableUser" 
-           IsOpen="IsModalOpen" 
-           IsOpenChanged="OnModalChanged" 
-           OnSave="@(user => SaveUser(user))"> 
+           Title="@((IsEdit ? "Edit" : "Add") + " User")"
+           Model="EditableUser"
+           IsOpen="IsModalOpen"
+           IsOpenChanged="OnModalChanged"
+           OnSave="@(user => SaveUser(user))">
     <BodyContent>
         <div class="modal-body">
-            <!-- Input fields bound to EditableUser properties -->
             <div class="form-group">
                 <label>User Name</label>
                 <input class="form-control" @bind="EditableUser.UserName" />
@@ -117,27 +123,20 @@
     </BodyContent>
 </ModalForm>
 
-
 @code {
-    // List to store users fetched from API
     private List<MDM.Models.AppUser> AppUsers = new();
-
-    // Flag to control modal visibility
     private bool IsModalOpen;
-
-    // Flag to check if editing or adding new user
     private bool IsEdit = false;
-
-    // Holds the user object being added or edited
     private MDM.Models.AppUser EditableUser = new();
 
-    // Runs when component initializes (loads user list)
+    // Track which dropdown is open
+    private MDM.Models.AppUser? OpenDropdownUser;
+
     protected override async Task OnInitializedAsync()
     {
         await LoadAppUsers();
     }
 
-    // Fetch user list from API
     private async Task LoadAppUsers()
     {
         try
@@ -150,18 +149,15 @@
         }
     }
 
-    // Called when modal open/close changes
     private void OnModalChanged(bool open) => IsModalOpen = open;
 
-    // Open modal for adding new user
     private void OpenAddUser()
     {
         IsEdit = false;
-        EditableUser = new MDM.Models.AppUser(); // reset fields
+        EditableUser = new MDM.Models.AppUser();
         IsModalOpen = true;
     }
 
-    // Open modal with existing user data for editing
     private void EditUser(MDM.Models.AppUser user)
     {
         IsEdit = true;
@@ -177,20 +173,20 @@
             SecondImeiNumber = user.SecondImeiNumber
         };
         IsModalOpen = true;
+        OpenDropdownUser = null; // close dropdown
     }
 
-    // Save user (POST for new, PUT for update)
     private async Task SaveUser(MDM.Models.AppUser user)
     {
         try
         {
-            if (IsEdit && user.Id > 0) // Update existing
+            if (IsEdit && user.Id > 0)
             {
                 var resp = await Http.PutAsJsonAsync($"api/AppUser/{user.Id}", user);
                 if (resp.IsSuccessStatusCode)
                     await LoadAppUsers();
             }
-            else // Create new
+            else
             {
                 var resp = await Http.PostAsJsonAsync("api/AppUser", user);
                 if (resp.IsSuccessStatusCode)
@@ -203,22 +199,25 @@
         }
         finally
         {
-            // Reset form and close modal
             EditableUser = new MDM.Models.AppUser();
             IsEdit = false;
             IsModalOpen = false;
         }
     }
 
-    // Delete user by id
     private async Task DeleteUser(int id)
     {
-        // Show confirmation dialog before deleting
         var confirm = await JS.InvokeAsync<bool>("confirm", "Are you sure to delete?");
         if (!confirm) return;
 
         var resp = await Http.DeleteAsync($"api/AppUser/{id}");
         if (resp.IsSuccessStatusCode)
             await LoadAppUsers();
+        OpenDropdownUser = null;
+    }
+
+    private void ToggleDropdown(MDM.Models.AppUser user)
+    {
+        OpenDropdownUser = OpenDropdownUser == user ? null : user;
     }
 }

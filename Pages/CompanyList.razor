@@ -1,46 +1,28 @@
-﻿@page "/companylist" 
-@layout MDM.Layouts.DashboardLayout  
-@using MDM.Models  
-@inject HttpClient Http  
-@inject IJSRuntime JS  
+﻿@page "/companylist"
+@layout MDM.Layouts.DashboardLayout
+@using MDM.Models
+@inject HttpClient Http
+@inject IJSRuntime JS
 
 <div class="page-container">
     <h2 class="page-title">Company List</h2>
 
-    <!-- Table header with actions -->
     <div class="table-header">
         <div class="table-actions-left">
-            <!-- Button to open modal for adding IT Admin -->
-            <button class="btn enroll-device-btn" @onclick="() => IsModalOpen = true"> + Add IT Admin </button>
-            <!-- Filter button -->
-            <button class="btn-icon" title="Filter">
-                <i class="fa fa-filter"></i>
+            <button class="btn enroll-device-btn" @onclick="() => OpenAddModal()"> + Add IT Admin </button>
+            <button class="btn-icon" title="Filter"><i class="fa fa-filter"></i></button>
+            <button class="btn-icon" title="More">
+                <i class="fa fa-ellipsis-h"></i>
             </button>
         </div>
         <div class="table-actions-right">
-            <!-- Display record count -->
-            <span class="records-info">
-                <i class="fa fa-database"></i> Total Records:
-            </span>
-
-            <!-- Search button -->
-            <button class="btn-icon" title="Search">
-                <i class="fa fa-search"></i>
-            </button>
-
-            <!-- Download button -->
-            <button class="btn-icon" title="Download">
-                <i class="fa fa-download"></i>
-            </button>
-
-            <!-- Refresh button -->
-            <button class="btn-icon" title="Refresh">
-                <i class="fa fa-sync-alt"></i>
-            </button>
+            <span class="records-info"><i class="fa fa-database"></i> Total Records: @Companies.Count</span>
+            <button class="btn-icon" title="Search"><i class="fa fa-search"></i></button>
+            <button class="btn-icon" title="Download"><i class="fa fa-download"></i></button>
+            <button class="btn-icon" title="Refresh" @onclick="LoadCompanies"><i class="fa fa-sync-alt"></i></button>
         </div>
     </div>
 
-    <!-- Companies table -->
     <table class="devices-table">
         <thead>
             <tr>
@@ -53,45 +35,48 @@
             </tr>
         </thead>
         <tbody>
-            @if (Companies.Any()) @* Check if companies exist  *@
+            @if (Companies.Any())
             {
-                @foreach (var c in Companies) @* Loop through companies *@
+                @foreach (var c in Companies)
                 {
                     <tr>
-                        <!-- Show company details -->
                         <td>@c.Username</td>
                         <td>@c.Email</td>
                         <td>@c.DeviceName</td>
                         <td>@c.PhoneNumber</td>
                         <td>@c.AssociatedDevices</td>
-                        
-                        <!-- Action column -->
                         <td class="action-cell">
-                            <button class="btn-action">
-                                <i class="fa fa-ellipsis-h"></i>
-                            </button>
+                            <div class="dropdown @(OpenDropdownCompany == c ? "open" : "")">
+                                <button class="btn-action" @onclick="() => ToggleDropdown(c)">
+                                    <i class="fa fa-ellipsis-h"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <button @onclick="() => EditCompany(c)">Edit</button>
+                                    <button @onclick="() => DeleteCompany(c.Id)">Delete</button>
+                                </div>
+                            </div>
                         </td>
                     </tr>
                 }
             }
             else
             {
-                <!-- Message if no records -->
-                <tr><td colspan="6">No records found.</td></tr>
+                <tr>
+                    <td colspan="6" class="text-center">No records found.</td>
+                </tr>
             }
         </tbody>
     </table>
 </div>
 
-@* Modal for Add/Edit Company *@ 
-<ModalForm TModel="Company" Title="@((IsEdit ? "Edit" : "Add") + " Company")"
-           Model="EditableCompany" 
-           IsOpen="IsModalOpen"      
+<!-- Modal for Add/Edit Company -->
+<ModalForm TModel="Company"
+           Title="@((IsEdit ? "Edit" : "Add") + " Company")"
+           Model="EditableCompany"
+           IsOpen="IsModalOpen"
            IsOpenChanged="OnModalChanged"
-           OnSave="SaveCompany">    
-
+           OnSave="SaveCompany">
     <BodyContent>
-        <!-- Form fields for company properties -->
         <div class="form-group"><label>Username</label><input class="form-control" @bind="EditableCompany.Username" /></div>
         <div class="form-group"><label>Email</label><input class="form-control" @bind="EditableCompany.Email" /></div>
         <div class="form-group"><label>Device Name</label><input class="form-control" @bind="EditableCompany.DeviceName" /></div>
@@ -101,31 +86,21 @@
 </ModalForm>
 
 @code {
-    // List of companies fetched from API
     private List<Company> Companies = new();
-
-    // Controls modal visibility
     private bool IsModalOpen;
-
-    // True when editing, false when adding
     private bool IsEdit = false;
-
-    // Holds the current company being edited/added
     private Company EditableCompany = new();
 
-    // Called when component initializes
-    protected override async Task OnInitializedAsync()
-    {
-        await LoadCompanies(); // Load companies from API
-    }
+    // Track which dropdown is open
+    private Company? OpenDropdownCompany;
 
-    // Fetch list of companies from API
+    protected override async Task OnInitializedAsync() => await LoadCompanies();
+
     private async Task LoadCompanies()
     {
         try
         {
-            Companies = await Http.GetFromJsonAsync<List<Company>>("api/Company")
-                        ?? new List<Company>();
+            Companies = await Http.GetFromJsonAsync<List<Company>>("api/Company") ?? new();
         }
         catch (Exception ex)
         {
@@ -133,10 +108,15 @@
         }
     }
 
-    // Update modal state when opened/closed
     private void OnModalChanged(bool open) => IsModalOpen = open;
 
-    // Fill modal fields with company data for editing
+    private void OpenAddModal()
+    {
+        IsEdit = false;
+        EditableCompany = new Company();
+        IsModalOpen = true;
+    }
+
     private void EditCompany(Company c)
     {
         IsEdit = true;
@@ -150,54 +130,49 @@
             AssociatedDevices = c.AssociatedDevices
         };
         IsModalOpen = true;
+        OpenDropdownCompany = null; // Close dropdown
     }
 
-    // Save company (PUT for edit, POST for new)
     private async Task SaveCompany(Company company)
     {
         try
         {
-            if (IsEdit && company.Id > 0) // Edit existing company
+            if (IsEdit && company.Id > 0)
             {
-                var resp = await Http.PutAsJsonAsync($"api/Company/{company.Id}", company);
-                if (resp.IsSuccessStatusCode)
-                {
-                    await LoadCompanies(); // Refresh list
-                }
+                await Http.PutAsJsonAsync($"api/Company/{company.Id}", company);
             }
-            else // Add new company
+            else
             {
-                var resp = await Http.PostAsJsonAsync("/api/Company", company);
-                if (resp.IsSuccessStatusCode)
-                {
-                    await LoadCompanies(); // Refresh list
-                }
+                await Http.PostAsJsonAsync("api/Company", company);
             }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine("Save error: " + ex.Message);
+            await LoadCompanies();
         }
         finally
         {
-            // Reset form and close modal
             EditableCompany = new Company();
             IsEdit = false;
             IsModalOpen = false;
         }
     }
 
-    // Delete company by id
     private async Task DeleteCompany(int id)
     {
-        // Confirm before deleting
         var confirm = await JS.InvokeAsync<bool>("confirm", "Are you sure to delete?");
         if (!confirm) return;
 
         var resp = await Http.DeleteAsync($"api/Company/{id}");
         if (resp.IsSuccessStatusCode)
         {
-            await LoadCompanies(); // Refresh list
+            await LoadCompanies();
         }
+        OpenDropdownCompany = null;
+    }
+
+    private void ToggleDropdown(Company c)
+    {
+        if (OpenDropdownCompany == c)
+            OpenDropdownCompany = null;
+        else
+            OpenDropdownCompany = c;
     }
 }

@@ -1,43 +1,47 @@
-﻿@page "/distributors" 
+﻿@page "/distributors"
 @layout MDM.Layouts.DashboardLayout
 @using MDM.Models
-@using MDM.Components 
-@using MDM.Services 
+@using MDM.Components
+@using MDM.Services
 @inject HttpClient Http
-@inject DistributorState DistributorState 
+@inject DistributorState DistributorState
+@inject IJSRuntime JS
 
 <div class="page-container">
-    <h2 class="page-title">Device Distributor</h2> @* Page title *@
+    <h2 class="page-title">Device Distributor</h2>
 
-    <div class="table-header"> @* Header with actions *@
+    <div class="table-header">
         <div class="table-actions-left">
             <button class="btn enroll-device-btn" @onclick="() => IsModalOpen = true">
-                + Device Distributor @* Open modal to add distributor *@
+                + Device Distributor
             </button>
-            <button class="btn-icon" title="Filter"> @* Filter button *@
+            <button class="btn-icon" title="Filter">
                 <i class="fa fa-filter"></i>
+            </button>
+            <button class="btn-icon" title="More">
+                <i class="fa fa-ellipsis-h"></i>
             </button>
         </div>
         <div class="table-actions-right">
             <span class="records-info">
-                <i class="fa fa-database"></i> Total Records: @* Record counter placeholder *@
+                <i class="fa fa-database"></i> Total Records: @Companies.Count
             </span>
 
-            <button class="btn-icon" title="Search"> @* Search button *@
+            <button class="btn-icon" title="Search">
                 <i class="fa fa-search"></i>
             </button>
 
-            <button class="btn-icon" title="Download"> @* Download button *@
+            <button class="btn-icon" title="Download">
                 <i class="fa fa-download"></i>
             </button>
 
-            <button class="btn-icon" title="Refresh"> @* Refresh button *@
+            <button class="btn-icon" title="Refresh" @onclick="LoadCompanies">
                 <i class="fa fa-sync-alt"></i>
             </button>
         </div>
     </div>
 
-    <table class="devices-table"> @* Main distributors table *@
+    <table class="devices-table">
         <thead>
             <tr>
                 <th></th>
@@ -50,11 +54,11 @@
             </tr>
         </thead>
         <tbody>
-            @if (Companies.Any()) @* If companies exist *@
+            @if (Companies.Any())
             {
-                @foreach (var c in Companies) @* Loop through companies *@
+                @foreach (var c in Companies)
                 {
-                    <AccordionRow> @* Expandable row component *@
+                    <AccordionRow>
                         <ChildContent>
                             <td>@c.Username</td>
                             <td>@c.Email</td>
@@ -62,22 +66,30 @@
                             <td>@c.PhoneNumber</td>
                             <td>@(c.Distributors?.Count ?? 0)</td>
                             <td class="action-cell">
-                                <button class="btn-action"><i class="fa fa-ellipsis-h"></i></button> @* Action button *@
+                                <div class="dropdown @(OpenDropdownCompany == c ? "open" : "")">
+                                    <button class="btn-action" @onclick="() => ToggleDropdown(c)">
+                                        <i class="fa fa-ellipsis-h"></i>
+                                    </button>
+                                    <div class="dropdown-menu">
+                                        <button @onclick="() => EditCompany(c)">Edit</button>
+                                        <button @onclick="() => DeleteCompany(c.Id)">Delete</button>
+                                    </div>
+                                </div>
                             </td>
                         </ChildContent>
 
-                        <ExpandedContent> @* Expanded section for company distributors *@
-                            @if (c.Distributors == null) @* If distributors not loaded *@
+                        <ExpandedContent>
+                            @if (c.Distributors == null)
                             {
                                 <p><em>Loading distributors...</em></p>
                             }
-                            else if (!c.Distributors.Any()) @* If no distributors *@
+                            else if (!c.Distributors.Any())
                             {
                                 <p>No distributors found.</p>
                             }
-                            else @* Show distributor details *@
+                            else
                             {
-                                <table class="inner-table"> @* Nested table for distributors *@
+                                <table class="inner-table">
                                     <thead>
                                         <tr>
                                             <th>Username</th>
@@ -88,7 +100,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach (var d in c.Distributors) @* Loop distributors *@
+                                        @foreach (var d in c.Distributors)
                                         {
                                             <tr>
                                                 <td>@d.UserName</td>
@@ -105,21 +117,20 @@
                     </AccordionRow>
                 }
             }
-            else @* If no companies available *@
+            else
             {
-                <tr><td colspan="6">Loading companies or no records.</td></tr>
+                <tr><td colspan="7">Loading companies or no records.</td></tr>
             }
         </tbody>
     </table>
 </div>
 
-@* Modal form for adding new distributor *@
 <ModalForm TModel="Distributor" Title="Add Distributor" Model="NewDistributor"
            IsOpen="IsModalOpen" IsOpenChanged="OnModalChanged" OnSave="SaveDistributor">
     <BodyContent>
         <div class="form-group">
             <label>Select Company</label>
-            <select class="form-control" @bind="SelectedCompanyId"> @* Dropdown for company selection *@
+            <select class="form-control" @bind="SelectedCompanyId">
                 <option value="">-- Select Company --</option>
                 @foreach (var c in Companies)
                 {
@@ -129,41 +140,45 @@
         </div>
         <div class="form-group">
             <label>Username</label>
-            <input type="text" class="form-control" @bind="NewDistributor.UserName" /> @* Distributor username *@
+            <input type="text" class="form-control" @bind="NewDistributor.UserName" />
         </div>
         <div class="form-group">
             <label>Email</label>
-            <input type="email" class="form-control" @bind="NewDistributor.Email" /> @* Distributor email *@
+            <input type="email" class="form-control" @bind="NewDistributor.Email" />
         </div>
         <div class="form-group">
             <label>Device Name</label>
-            <input type="text" class="form-control" @bind="NewDistributor.DeviceName" /> @* Distributor device name *@
+            <input type="text" class="form-control" @bind="NewDistributor.DeviceName" />
         </div>
         <div class="form-group">
             <label>Phone Number</label>
-            <input type="text" class="form-control" @bind="NewDistributor.PhoneNumber" /> @* Distributor phone number *@
+            <input type="text" class="form-control" @bind="NewDistributor.PhoneNumber" />
         </div>
         <div class="form-group">
             <label>Associated Devices (comma separated)</label>
-            <input type="text" class="form-control" @bind="AssociatedDevicesText" /> @* Distributor devices list *@
+            <input type="text" class="form-control" @bind="AssociatedDevicesText" />
         </div>
     </BodyContent>
 </ModalForm>
 
 @code {
-    private bool IsModalOpen { get; set; } // Modal open/close state
-    private Distributor NewDistributor { get; set; } = new(); // New distributor model
-    private int SelectedCompanyId { get; set; } // Selected company ID for distributor
-    private string AssociatedDevicesText { get; set; } = string.Empty; // Temp field for devices input
+    private bool IsModalOpen { get; set; }
+    private Distributor NewDistributor { get; set; } = new();
+    private int SelectedCompanyId { get; set; }
+    private string AssociatedDevicesText { get; set; } = string.Empty;
 
-    private List<Company> Companies = new(); // List of companies
+    private List<Company> Companies = new();
+    private Company? OpenDropdownCompany;
 
     protected override async Task OnInitializedAsync()
     {
-        // Fetch companies from API
-        Companies = await Http.GetFromJsonAsync<List<Company>>("/api/Company");
+        await LoadCompanies();
+    }
 
-        // Load existing distributors from shared state into matching companies
+    private async Task LoadCompanies()
+    {
+        Companies = await Http.GetFromJsonAsync<List<Company>>("/api/Company") ?? new List<Company>();
+
         foreach (var d in DistributorState.Distributors)
         {
             var company = Companies.FirstOrDefault(c => c.Id == d.CompanyId);
@@ -175,18 +190,46 @@
         }
     }
 
-    private void OnModalChanged(bool isOpen) => IsModalOpen = isOpen; // Handle modal state change
+    private void OnModalChanged(bool isOpen) => IsModalOpen = isOpen;
+
+    private void ToggleDropdown(Company c)
+    {
+        OpenDropdownCompany = OpenDropdownCompany == c ? null : c;
+    }
+
+    private void EditCompany(Company c)
+    {
+        // Open modal for editing company
+        NewDistributor = new Distributor
+        {
+            CompanyId = c.Id
+        };
+        SelectedCompanyId = c.Id;
+        IsModalOpen = true;
+        OpenDropdownCompany = null;
+    }
+
+    private async Task DeleteCompany(int companyId)
+    {
+        var confirm = await JS.InvokeAsync<bool>("confirm", "Are you sure to delete this company?");
+        if (!confirm) return;
+
+        var response = await Http.DeleteAsync($"/api/Company/{companyId}");
+        if (response.IsSuccessStatusCode)
+        {
+            await LoadCompanies();
+        }
+        OpenDropdownCompany = null;
+    }
 
     private async Task SaveDistributor(Distributor distributor)
     {
-        if (SelectedCompanyId == 0) return; // Ensure a company is selected
+        if (SelectedCompanyId == 0) return;
 
-        // Convert comma-separated devices into list
         distributor.AssociatedDevices = AssociatedDevicesText
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .ToList();
 
-        // Prepare DTO for API call
         var dto = new
         {
             UserName = distributor.UserName,
@@ -196,12 +239,10 @@
             AssociatedDevices = distributor.AssociatedDevices
         };
 
-        // Call API to save distributor
         var response = await Http.PostAsJsonAsync($"/api/Company/{SelectedCompanyId}/distributors", dto);
 
         if (response.IsSuccessStatusCode)
         {
-            // Add distributor to frontend list
             var company = Companies.FirstOrDefault(c => c.Id == SelectedCompanyId);
             if (company != null)
             {
@@ -216,7 +257,6 @@
                     CompanyId = SelectedCompanyId
                 });
 
-                // Add distributor to shared state for syncing with other pages
                 DistributorState.AddDistributor(new Distributor
                 {
                     UserName = distributor.UserName,
@@ -228,7 +268,6 @@
                 });
             }
 
-            // Reset modal form after save
             NewDistributor = new Distributor();
             AssociatedDevicesText = string.Empty;
             SelectedCompanyId = 0;
@@ -236,7 +275,6 @@
         }
         else
         {
-            // Print error if API fails
             var error = await response.Content.ReadAsStringAsync();
             Console.WriteLine("API Error: " + error);
         }

@@ -19,7 +19,7 @@ html, body {
     position: fixed;
     inset: 0;
     background: rgba(17, 24, 39, 0.55);
-    backdrop-filter: blur(3px);
+    backdrop-filter: saturate();
     display: flex;
     align-items: flex-start; 
     justify-content: center;
@@ -35,12 +35,12 @@ html, body {
     width: 420px;
     max-width: 95%;
     max-height: 80vh; 
-    border-radius: 10px;
+    border-radius: 5px;
     background: #fff;
 }
 
 .modal-body {
-    flex: 1 1 auto; /* occupy available height le */
+    flex: 1 1 auto; /* occupy available height */
     overflow-y: auto; /* vertical scroll */
     padding: 20px;
 }
@@ -52,6 +52,7 @@ html, body {
 .modal-header {
     padding: 14px 18px;
     background: #fff;
+    border-radius:5px;
     display: flex;
     justify-content: space-between;
     align-items: center;

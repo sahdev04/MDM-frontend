@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MDM")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+49b07c6298ee836f3b140616ae74750471ebd519")]
 [assembly: System.Reflection.AssemblyProductAttribute("MDM")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MDM")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -43,3 +43,4 @@ D:\Drawerimage\MDM\obj\Debug\net8.0\refint\MDM.dll
 D:\Drawerimage\MDM\obj\Debug\net8.0\MDM.pdb
 D:\Drawerimage\MDM\obj\Debug\net8.0\MDM.genruntimeconfig.cache
 D:\Drawerimage\MDM\obj\Debug\net8.0\ref\MDM.dll
+D:\Drawerimage\MDM\obj\Debug\net8.0\MDM.sourcelink.json

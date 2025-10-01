@@ -18,10 +18,10 @@ namespace MDM.Models
         public string DeviceName { get; set; } = string.Empty;
 
         [JsonPropertyName("requestedTime")]
-        public DateTime? RequestedTime { get; set; }   //  Nullable
+        public DateTime? RequestedTime { get; set; }
 
         [JsonPropertyName("enrolledTime")]
-        public DateTime? EnrolledTime { get; set; }   // Nullable
+        public DateTime? EnrolledTime { get; set; }
 
         [JsonPropertyName("status")]
         public string Status { get; set; } = "Pending";
