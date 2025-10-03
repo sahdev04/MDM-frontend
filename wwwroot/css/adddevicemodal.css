@@ -114,10 +114,10 @@ html, body {
 
         .form-group input:focus,
         .form-group select:focus {
-            border-color: #159AFF;
+            border-color: #B00020;
             background: #fff;
             outline: none;
-            box-shadow: 0 0 0 3px rgba(21,154,255,0.25);
+            box-shadow: 0 0 0 3px rgba(176, 0, 32, 0.25);
         }
 
 /* Footer */
@@ -170,7 +170,7 @@ html, body {
     align-items: center;
     justify-content: space-between;
     padding: 6px 12px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
     color: #333;
     background-color: #E8EAED;

@@ -27,24 +27,25 @@ html, body {
 .navbar-left {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 70px;
 }
 
 .navbar-logo {
-    height: 60px;
+    height: 76.51px;
     width: auto;
+    margin-left:10px;
 }
 
 .navbar-text .hey-text {
     color: #B00020; /* Dark red color for "Hey," */
     font-weight: bold;
-    font-size: 18px;
+    font-size: 20px;
 }
 
 .navbar-text .company-name {
     color: #000;
     font-weight: 600;
-    font-size: 18px;
+    font-size: 20px;
 }
 
 /* Right section: Search, profile, and icons */

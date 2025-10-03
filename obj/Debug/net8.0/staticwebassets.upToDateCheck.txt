@@ -4,12 +4,10 @@ wwwroot\css\app.css
 wwwroot\css\components.css
 wwwroot\css\dashboard.css
 wwwroot\css\devicesinformation.css
-wwwroot\css\deviceslist.css
 wwwroot\css\enrollment.css
 wwwroot\css\kioskmode.css
 wwwroot\css\navbar.css
 wwwroot\css\running-device-enrollment.css
-wwwroot\css\sidebar.css
 wwwroot\css\signin.css
 wwwroot\css\signup.css
 wwwroot\favicon.png
@@ -28,3 +26,5 @@ wwwroot\images\sahdev1.jpg
 wwwroot\images\Secure.png
 wwwroot\images\settings.png
 wwwroot\images\signup-illustration.png
+wwwroot\css\deviceslist.css
+wwwroot\css\sidebar.css
